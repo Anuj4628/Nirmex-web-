@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   MATERIALS,
@@ -78,9 +78,13 @@ export const ProductDetailPage = ({ materialSlug: propMatSlug, productSlug: prop
   const { material, taxonomy, grades, types, heroImage } = composite;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const contentRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (contentRef.current) {
+      contentRef.current.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }, [materialSlug, productSlug]);
 
   const handleOpenQuote = () => {
@@ -144,7 +148,7 @@ export const ProductDetailPage = ({ materialSlug: propMatSlug, productSlug: prop
           />
 
           {/* RIGHT COLUMN: Independent Scrolling Product Content */}
-          <main className="nirmex-catalogue-content" id="catalogue-content">
+          <main ref={contentRef} className="nirmex-catalogue-content" id="catalogue-content">
             {/* Product Hero Header Card */}
             <section className="nirmex-prod-hero-card" aria-labelledby="prod-hero-title">
               <div className="nirmex-prod-hero-card__grid">
@@ -489,7 +493,7 @@ export const ProductDetailPage = ({ materialSlug: propMatSlug, productSlug: prop
         </div>
       </div>
 
-      {/* CTA Section Reused from Homepage */}
+      {/* Full-Width CTA Section outside two-column layout */}
       <CTASection />
 
       {/* Interactive Material & Product Enquiry Dialog */}

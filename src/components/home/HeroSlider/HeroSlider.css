@@ -15,8 +15,8 @@
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  /* Clean, smooth solid industrial surface — NO grid lines anywhere */
-  background-color: var(--color-industrial-black);
+  /* Premium Industrial Red Surface — Clean White & Light-Neutral Theme */
+  background-color: #D71920;
   padding: 0;
   margin: 0;
 }
@@ -89,7 +89,7 @@
 .hero-slide__eyebrow-accent {
   width: 26px;
   height: 3px;
-  background-color: var(--color-brand-red);
+  background-color: #FFFFFF;
   border-radius: 1px;
 }
 
@@ -99,7 +99,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-brand-red);
+  color: rgba(255, 255, 255, 0.94);
 }
 
 /* Oversized Condensed Editorial Headline (Bebas Neue / Anton) */
@@ -115,7 +115,7 @@
   display: block;
   font-size: clamp(48px, 5.2vw, 84px);
   font-weight: 900;
-  color: var(--color-brand-red);
+  color: #FCE6E7;
   letter-spacing: 0.01em;
 }
 
@@ -134,7 +134,7 @@
   font-family: var(--font-family-primary);
   font-size: clamp(13.5px, 0.95vw, 15px);
   line-height: 1.55;
-  color: var(--color-text-light-muted);
+  color: #F5F5F5;
   margin-bottom: 1.35rem;
   max-width: 480px;
 }
@@ -147,26 +147,38 @@
   flex-wrap: wrap;
 }
 
+.nirmex-hero .hero-slide__btn-primary.nirmex-btn--primary,
 .hero-slide__btn-primary {
   padding: 11px 26px;
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  background: var(--color-brand-red);
-  border: 1px solid var(--color-brand-red);
-  box-shadow: var(--shadow-btn-cta);
-  border-radius: var(--radius-sm);
-  color: #FFFFFF;
-  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(139, 12, 18, 0.16);
+  border-radius: var(--radius-md);
+  color: #D71920;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.nirmex-hero .hero-slide__btn-primary.nirmex-btn--primary:hover,
 .hero-slide__btn-primary:hover {
-  background: var(--color-brand-red-hover);
+  background: #FCE8E9;
+  border-color: #F5B7B9;
+  color: #B5121B;
   transform: translateY(-2px);
-  box-shadow: var(--shadow-btn-cta-hover);
+  box-shadow: 0 6px 16px rgba(139, 12, 18, 0.22);
 }
 
-/* Secondary Editorial Ghost Button */
+.nirmex-hero .hero-slide__btn-primary.nirmex-btn--primary:active,
+.hero-slide__btn-primary:active {
+  background: #F5B7B9;
+  border-color: #F5B7B9;
+  color: #B5121B;
+  transform: translateY(0);
+}
+
+/* Secondary Editorial Outline Button */
 .hero-slide__btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -178,8 +190,8 @@
   letter-spacing: 0.02em;
   color: #FFFFFF;
   background-color: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-sm);
+  border: 1.5px solid #FFFFFF;
+  border-radius: var(--radius-md);
   cursor: pointer;
   text-decoration: none;
   transition: transform var(--transition-fast),
@@ -193,9 +205,9 @@
 }
 
 .hero-slide__btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: var(--color-brand-red);
-  color: #FFFFFF;
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #D71920;
   transform: translateY(-2px);
 }
 
@@ -258,7 +270,7 @@
   height: 100%;
   clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
   overflow: hidden;
-  background-color: #E2E6EA;
+  background-color: #F3F3F3;
 }
 
 /* The Full-Bleed Product Image (cover, 100% x 100%, No Edge Clipping) */
@@ -319,7 +331,7 @@
   gap: 12px;
 }
 
-/* Prev/Next Arrow Buttons in Clean Solid Graphite */
+/* Prev/Next Arrow Buttons in Clean Translucent Light-Red / White Outline */
 .nirmex-hero__arrow {
   display: inline-flex;
   align-items: center;
@@ -327,8 +339,8 @@
   width: 34px;
   height: 34px;
   border-radius: var(--radius-sm);
-  background-color: var(--color-industrial-card);
-  border: 1px solid var(--color-industrial-card-border);
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   color: #FFFFFF;
   cursor: pointer;
   transition: background-color var(--transition-fast),
@@ -338,9 +350,9 @@
 }
 
 .nirmex-hero__arrow:hover {
-  background-color: var(--color-brand-red);
-  border-color: var(--color-brand-red);
-  color: #FFFFFF;
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #D71920;
   transform: translateY(-1px);
 }
 
@@ -368,14 +380,14 @@
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #656C78;
+  color: rgba(255, 255, 255, 0.72);
   transition: color var(--transition-fast);
 }
 
 .nirmex-hero__indicator-bar {
   width: 40px;
   height: 3px;
-  background-color: #2E333D;
+  background-color: rgba(245, 183, 185, 0.45);
   border-radius: 1px;
   overflow: hidden;
   position: relative;
@@ -383,19 +395,19 @@
 
 .nirmex-hero__indicator-progress {
   height: 100%;
-  background-color: var(--color-brand-red);
+  background-color: #FFFFFF;
   border-radius: 1px;
   transition: width 50ms linear;
 }
 
 .nirmex-hero__indicator-btn--active .nirmex-hero__indicator-number {
-  color: var(--color-brand-red);
+  color: #FFFFFF;
   font-weight: 900;
 }
 
 /* ==========================================================================
-   3. Simplified, Restrained Bottom Category Information Panel
-   Flat solid red block on left, clean solid graphite cards on right.
+   3. Clean Red, White & Light-Neutral Bottom Category Navigation Panel
+   Rich red block on left with slanted edge, crisp light-grey cards on white.
    ========================================================================== */
 .hero-bottom-panel {
   flex: 0 0 auto;
@@ -412,10 +424,10 @@
 .hero-bottom-panel__inner {
   display: flex;
   align-items: stretch;
-  background-color: var(--color-industrial-card);
+  background-color: #FFFFFF;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-industrial-card-border);
-  box-shadow: var(--shadow-panel);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 24px rgba(139, 12, 18, 0.16);
   overflow: hidden;
   min-height: 76px;
 }
@@ -423,7 +435,7 @@
 /* Left: Flat Solid Industrial Red Category Block */
 .hero-bottom-panel__brand-block {
   flex: 0 0 32%;
-  background-color: var(--color-brand-red);
+  background-color: #D71920;
   color: #FFFFFF;
   padding: 0.75rem 1.4rem;
   display: flex;
@@ -441,7 +453,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
   margin-bottom: 2px;
 }
 
@@ -458,18 +470,18 @@
 .hero-bottom-panel__brand-subtitle {
   font-family: var(--font-family-primary);
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.9);
+  color: #F5F5F5;
   line-height: 1.25;
 }
 
-/* Right: 3 Clean, Professional Product Cards */
+/* Right: 3 Clean, Light-Neutral Product Cards */
 .hero-bottom-panel__cards-container {
   flex: 1 1 68%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 0.5rem 1rem;
-  background-color: var(--color-industrial-card);
+  background-color: #FFFFFF;
 }
 
 .hero-bottom-panel__cards-grid {
@@ -479,25 +491,27 @@
   width: 100%;
 }
 
-/* Compact Solid Product Card */
+/* Compact Light-Grey Product Card */
 .hero-bottom-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding: 6px 10px;
-  background-color: #252932;
-  border: 1px solid var(--color-industrial-card-border);
+  background-color: #F3F3F3;
+  border: 1px solid #E2E4E8;
   border-radius: var(--radius-sm);
   text-decoration: none;
   transition: transform var(--transition-fast),
     border-color var(--transition-fast),
-    background-color var(--transition-fast);
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .hero-bottom-card:hover {
-  background-color: #2D323E;
-  border-color: var(--color-brand-red);
+  background-color: #FFFFFF;
+  border-color: #D71920;
+  box-shadow: 0 3px 10px rgba(215, 25, 32, 0.08);
   transform: translateY(-1px);
 }
 
@@ -508,8 +522,8 @@
 .hero-bottom-card__title {
   font-family: var(--font-family-primary);
   font-size: 12px;
-  font-weight: 600;
-  color: #FFFFFF;
+  font-weight: 700;
+  color: #B5121B;
   line-height: 1.2;
   margin-bottom: 1px;
 }
@@ -517,7 +531,7 @@
 .hero-bottom-card__subtitle {
   font-family: var(--font-family-primary);
   font-size: 10.5px;
-  color: var(--color-text-secondary);
+  color: #666666;
   line-height: 1.2;
 }
 
@@ -525,7 +539,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-brand-red);
+  color: #D71920;
   transition: transform var(--transition-fast);
 }
 
@@ -639,6 +653,7 @@
   .hero-bottom-panel__inner {
     flex-direction: column;
     border-radius: 10px;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
   }
 
   .hero-bottom-panel__brand-block {
@@ -648,6 +663,7 @@
     padding: 10px 14px;
     min-height: 60px;
     justify-content: center;
+    border-bottom: 1px solid #E5E7EB;
   }
 
   .hero-bottom-panel__brand-title {
@@ -830,7 +846,7 @@
 
   .hero-slide__diagonal-frame {
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
   }
 
   /* Balanced slider controls between image and category panel */

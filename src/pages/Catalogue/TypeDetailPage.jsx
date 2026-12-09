@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   getCompositeProduct,
@@ -64,9 +64,13 @@ export const TypeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPro
   }
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const contentRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (contentRef.current) {
+      contentRef.current.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }, [materialSlug, productSlug, typeSlug]);
 
   const handleOpenQuote = () => {
@@ -140,7 +144,7 @@ export const TypeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPro
           />
 
           {/* Right Main Type Content */}
-          <main className="nirmex-catalogue-content" id="type-content">
+          <main ref={contentRef} className="nirmex-catalogue-content" id="type-content">
             {/* Type Hero Overview Card */}
             <section className="nirmex-type-hero-card" aria-labelledby="type-hero-title">
               <div className="nirmex-type-hero-card__grid">
@@ -342,6 +346,7 @@ export const TypeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPro
         </div>
       </div>
 
+      {/* Full-Width CTA Section outside two-column layout */}
       <CTASection />
 
       <MaterialEnquiryModal

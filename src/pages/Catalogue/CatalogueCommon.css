@@ -113,13 +113,58 @@
   overflow: visible;
 }
 
-/* Main Content Column — Scrolls smoothly alongside fixed left sidebar */
+/* Main Content Column */
 .nirmex-catalogue-content {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: visible;
+}
+
+/* ==========================================================================
+   DESKTOP TWO-COLUMN PRODUCT SECTION WITH INDEPENDENT RIGHT SCROLL (>= 1025px)
+   Scoped strictly to .nirmex-catalogue-layout so CTA & Footer remain full-width.
+   ========================================================================== */
+@media (min-width: 1025px) {
+  .nirmex-catalogue-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    overflow: visible;
+  }
+
+  .nirmex-catalogue-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 580px;
+    height: calc(100vh - var(--navbar-height-desktop) - 88px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: auto;
+    padding-right: 10px;
+    padding-bottom: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
+  }
+
+  .nirmex-catalogue-content::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .nirmex-catalogue-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .nirmex-catalogue-content::-webkit-scrollbar-thumb {
+    background-color: #CBD5E1;
+    border-radius: 9999px;
+  }
+
+  .nirmex-catalogue-content::-webkit-scrollbar-thumb:hover {
+    background-color: #94A3B8;
+  }
 }
 
 /* Tablet & Mobile Responsiveness (1024px and below) */

@@ -8,7 +8,7 @@
   flex: 0 0 300px;
   position: -webkit-sticky;
   position: sticky;
-  top: 96px;
+  top: 100px;
   align-self: flex-start;
   height: -moz-fit-content;
   height: fit-content;
@@ -27,7 +27,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 112px);
+  max-height: calc(100vh - 116px);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
@@ -225,10 +225,12 @@
 @media (max-width: 1024px) {
   .nirmex-flange-sidebar-wrap {
     width: 100%;
+    flex: none;
     position: static;
     top: auto;
     margin-bottom: 20px;
     height: auto;
+    overflow: visible;
     z-index: auto;
   }
 

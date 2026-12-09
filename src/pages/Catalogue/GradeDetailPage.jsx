@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   getCompositeProduct,
@@ -67,9 +67,13 @@ export const GradeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPr
     : getGradesForMaterial(material.slug);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const contentRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (contentRef.current) {
+      contentRef.current.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }, [materialSlug, productSlug, activeGradeSlug]);
 
   const handleOpenQuote = () => {
@@ -137,7 +141,7 @@ export const GradeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPr
           />
 
           {/* Right Main Grade Content */}
-          <main className="nirmex-catalogue-content" id="grade-content">
+          <main ref={contentRef} className="nirmex-catalogue-content" id="grade-content">
             {/* Grade Header Card */}
             <section className="nirmex-grade-hero-card" aria-labelledby="grade-hero-title">
               <div className="nirmex-grade-hero-card__header">
@@ -349,6 +353,7 @@ export const GradeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPr
         </div>
       </div>
 
+      {/* Full-Width CTA Section outside two-column layout */}
       <CTASection />
 
       <MaterialEnquiryModal
