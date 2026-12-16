@@ -22,16 +22,17 @@
   justify-content: center;
   color: #FFFFFF;
   text-decoration: none;
-  border: 2px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  border: 2px solid #52709B;
+  box-shadow: none;
   transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 180ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 180ms ease,
               background-color 180ms ease;
 }
 
 .nirmex-floating-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.28);
+  border-color: #E2E8F0;
+  box-shadow: none;
   color: #FFFFFF;
 }
 
@@ -40,16 +41,16 @@
 }
 
 .nirmex-floating-btn:focus-visible {
-  outline: 2px solid var(--color-brand-blue, #00358A);
+  outline: 2px solid #24549A;
   outline-offset: 3px;
 }
 
 .nirmex-floating-btn--phone {
-  background-color: #D71920;
+  background-color: #15376B;
 }
 
 .nirmex-floating-btn--phone:hover {
-  background-color: #B5121B;
+  background-color: #24549A;
 }
 
 .nirmex-floating-btn--whatsapp {

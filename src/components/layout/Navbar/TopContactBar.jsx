@@ -36,9 +36,9 @@ export const TopContactBar = () => {
           <span className="nirmex-topbar__divider" aria-hidden="true" />
 
           <a
-            href={SITE_CONFIG.emails.exports.mailtoUrl}
+            href={SITE_CONFIG.emails.domesticSales.mailtoUrl}
             className="nirmex-topbar__link"
-            aria-label={`Email Nirmex Metal Industries at ${SITE_CONFIG.emails.exports.email}`}
+            aria-label={`Email Nirmex Metal Industries at ${SITE_CONFIG.emails.domesticSales.email}`}
           >
             <svg
               className="nirmex-topbar__icon"
@@ -55,7 +55,7 @@ export const TopContactBar = () => {
               <rect width="20" height="16" x="2" y="4" rx="2" />
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
             </svg>
-            <span>{SITE_CONFIG.emails.exports.email}</span>
+            <span>{SITE_CONFIG.emails.domesticSales.email}</span>
           </a>
         </div>
       </div>

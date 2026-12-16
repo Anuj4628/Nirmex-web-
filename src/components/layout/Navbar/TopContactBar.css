@@ -72,7 +72,11 @@
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 420px) {
+  .nirmex-topbar__inner {
+    padding: 0 0.65rem;
+  }
+
   .nirmex-topbar__items {
     gap: 8px;
   }
@@ -85,5 +89,20 @@
   .nirmex-topbar__icon {
     width: 11px;
     height: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nirmex-topbar__inner {
+    padding: 0 0.5rem;
+  }
+
+  .nirmex-topbar__items {
+    gap: 6px;
+  }
+
+  .nirmex-topbar__link {
+    font-size: 9.8px;
+    gap: 3px;
   }
 }

@@ -15,8 +15,8 @@
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  /* Premium Industrial Blue Surface — Clean White & Light-Neutral Theme */
-  background-color: #164A8A;
+  /* Premium Industrial Royal Dark Blue Surface */
+  background-color: #102A56;
   padding: 0;
   margin: 0;
 }
@@ -99,7 +99,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.94);
+  color: #FFFFFF;
 }
 
 /* Oversized Condensed Editorial Headline (Bebas Neue / Anton) */
@@ -115,7 +115,7 @@
   display: block;
   font-size: clamp(48px, 5.2vw, 84px);
   font-weight: 900;
-  color: #DCEBFF;
+  color: #FFFFFF;
   letter-spacing: 0.01em;
 }
 
@@ -134,7 +134,7 @@
   font-family: var(--font-family-primary);
   font-size: clamp(13.5px, 0.95vw, 15px);
   line-height: 1.55;
-  color: #F5F5F5;
+  color: #FFFFFF;
   margin-bottom: 1.35rem;
   max-width: 480px;
 }
@@ -155,26 +155,26 @@
   letter-spacing: 0.02em;
   background: #FFFFFF;
   border: 1px solid #FFFFFF;
-  box-shadow: 0 3px 10px rgba(16, 54, 101, 0.2);
+  box-shadow: none;
   border-radius: var(--radius-md);
-  color: #164A8A;
-  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  color: #102A56;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .nirmex-hero .hero-slide__btn-primary.nirmex-btn--primary:hover,
 .hero-slide__btn-primary:hover {
-  background: #E8F1FC;
-  border-color: #BDD6F7;
-  color: #103665;
+  background: #E2E8F0;
+  border-color: #E2E8F0;
+  color: #0B2045;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(16, 54, 101, 0.25);
+  box-shadow: none;
 }
 
 .nirmex-hero .hero-slide__btn-primary.nirmex-btn--primary:active,
 .hero-slide__btn-primary:active {
-  background: #D5E5FA;
-  border-color: #BDD6F7;
-  color: #103665;
+  background: #CBD5E1;
+  border-color: #CBD5E1;
+  color: #0B2045;
   transform: translateY(0);
 }
 
@@ -189,8 +189,8 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   color: #FFFFFF;
-  background-color: transparent;
-  border: 1.5px solid #FFFFFF;
+  background-color: #15376B;
+  border: 1.5px solid #52709B;
   border-radius: var(--radius-md);
   cursor: pointer;
   text-decoration: none;
@@ -207,7 +207,7 @@
 .hero-slide__btn-secondary:hover {
   background-color: #FFFFFF;
   border-color: #FFFFFF;
-  color: #164A8A;
+  color: #102A56;
   transform: translateY(-2px);
 }
 
@@ -331,7 +331,7 @@
   gap: 12px;
 }
 
-/* Prev/Next Arrow Buttons in Clean Translucent Light-Red / White Outline */
+/* Prev/Next Arrow Buttons in Secondary Royal Blue with Crisp Border */
 .nirmex-hero__arrow {
   display: inline-flex;
   align-items: center;
@@ -339,8 +339,8 @@
   width: 34px;
   height: 34px;
   border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  background-color: #15376B;
+  border: 1px solid #52709B;
   color: #FFFFFF;
   cursor: pointer;
   transition: background-color var(--transition-fast),
@@ -350,9 +350,9 @@
 }
 
 .nirmex-hero__arrow:hover {
-  background-color: #FFFFFF;
+  background-color: #24549A;
   border-color: #FFFFFF;
-  color: #164A8A;
+  color: #FFFFFF;
   transform: translateY(-1px);
 }
 
@@ -380,14 +380,15 @@
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.72);
-  transition: color var(--transition-fast);
+  color: #FFFFFF;
+  opacity: 0.82;
+  transition: opacity var(--transition-fast);
 }
 
 .nirmex-hero__indicator-bar {
   width: 40px;
   height: 3px;
-  background-color: rgba(191, 219, 254, 0.38);
+  background-color: #24549A;
   border-radius: 1px;
   overflow: hidden;
   position: relative;
@@ -402,12 +403,13 @@
 
 .nirmex-hero__indicator-btn--active .nirmex-hero__indicator-number {
   color: #FFFFFF;
+  opacity: 1;
   font-weight: 900;
 }
 
 /* ==========================================================================
-   3. Clean Blue, White & Light-Neutral Bottom Category Navigation Panel
-   Deep blue block on left with slanted edge, crisp light-grey cards on white.
+   3. Clean Royal Dark Blue, White & Light-Neutral Bottom Category Panel
+   Secondary royal blue block on left, crisp light-grey cards on white.
    ========================================================================== */
 .hero-bottom-panel {
   flex: 0 0 auto;
@@ -426,16 +428,16 @@
   align-items: stretch;
   background-color: #FFFFFF;
   border-radius: var(--radius-sm);
-  border: 1.5px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 8px 24px rgba(16, 54, 101, 0.18);
+  border: 1px solid #52709B;
+  box-shadow: none;
   overflow: hidden;
   min-height: 76px;
 }
 
-/* Left: Flat Solid Industrial Navy Blue Category Block */
+/* Left: Flat Solid Secondary Royal Blue Category Block */
 .hero-bottom-panel__brand-block {
   flex: 0 0 32%;
-  background-color: #103665;
+  background-color: #15376B;
   color: #FFFFFF;
   padding: 0.75rem 1.4rem;
   display: flex;
@@ -453,7 +455,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
+  color: #FFFFFF;
   margin-bottom: 2px;
 }
 
@@ -470,7 +472,7 @@
 .hero-bottom-panel__brand-subtitle {
   font-family: var(--font-family-primary);
   font-size: 11px;
-  color: #F5F5F5;
+  color: #FFFFFF;
   line-height: 1.25;
 }
 
@@ -504,14 +506,13 @@
   text-decoration: none;
   transition: transform var(--transition-fast),
     border-color var(--transition-fast),
-    background-color var(--transition-fast),
-    box-shadow var(--transition-fast);
+    background-color var(--transition-fast);
 }
 
 .hero-bottom-card:hover {
   background-color: #FFFFFF;
-  border-color: #164A8A;
-  box-shadow: 0 3px 10px rgba(22, 74, 138, 0.1);
+  border-color: #24549A;
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -523,7 +524,7 @@
   font-family: var(--font-family-primary);
   font-size: 12px;
   font-weight: 700;
-  color: #103665;
+  color: #102A56;
   line-height: 1.2;
   margin-bottom: 1px;
 }
@@ -539,7 +540,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #164A8A;
+  color: #24549A;
   transition: transform var(--transition-fast);
 }
 
@@ -653,7 +654,7 @@
   .hero-bottom-panel__inner {
     flex-direction: column;
     border-radius: 10px;
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid #52709B;
   }
 
   .hero-bottom-panel__brand-block {
@@ -663,7 +664,7 @@
     padding: 10px 14px;
     min-height: 60px;
     justify-content: center;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid #52709B;
   }
 
   .hero-bottom-panel__brand-title {
@@ -846,7 +847,7 @@
 
   .hero-slide__diagonal-frame {
     border-radius: 8px;
-    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid #52709B;
   }
 
   /* Balanced slider controls between image and category panel */

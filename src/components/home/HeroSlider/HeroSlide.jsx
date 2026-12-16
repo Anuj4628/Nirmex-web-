@@ -110,7 +110,7 @@ export const HeroSlide = ({ slide, isActive, onCtaClick }) => {
             decoding="async"
           />
         </div>
-        {/* Precision Solid White Diagonal Boundary Accent perfectly aligned to polygon cut */}
+        {/* Precision Royal Blue Border Diagonal Boundary Accent perfectly aligned to polygon cut */}
         <svg
           className="hero-slide__diagonal-seam"
           viewBox="0 0 100 100"
@@ -122,7 +122,7 @@ export const HeroSlide = ({ slide, isActive, onCtaClick }) => {
             y1="0"
             x2="0"
             y2="100"
-            stroke="#FFFFFF"
+            stroke="#52709B"
             strokeWidth="3"
             vectorEffect="non-scaling-stroke"
           />
