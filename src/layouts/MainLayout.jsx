@@ -1,11 +1,13 @@
 import React from 'react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import FloatingContactButtons from '@/components/common/FloatingContactButtons';
 import './MainLayout.css';
 
 /**
  * Main Application Layout
- * Provides persistent header, main content canvas, and corporate footer.
+ * Provides persistent header, main content canvas, corporate footer,
+ * and global floating Phone & WhatsApp contact buttons.
  * 
  * @param {Object} props
  * @param {React.ReactNode} props.children
@@ -13,7 +15,7 @@ import './MainLayout.css';
 export const MainLayout = ({ children }) => {
   return (
     <div className="nirmex-app-layout">
-      {/* Premium Sticky Navbar */}
+      {/* Premium Sticky Navbar with Top Contact Bar */}
       <Navbar />
 
       {/* Main Content Area */}
@@ -23,6 +25,9 @@ export const MainLayout = ({ children }) => {
 
       {/* Complete Professional Corporate Footer */}
       <Footer />
+
+      {/* Global Floating Phone & Official WhatsApp Buttons */}
+      <FloatingContactButtons />
     </div>
   );
 };

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import NavItem from './NavItem';
+import TopContactBar from './TopContactBar';
 import MobileMenu from './MobileMenu';
 import ProductsMegaMenu from './ProductsMegaMenu';
 import MaterialDropdown from './MaterialDropdown';
@@ -239,6 +240,9 @@ export const Navbar = () => {
         isScrolled && 'nirmex-header--scrolled'
       )}
     >
+      {/* Slim Top Contact Information Bar above Navbar */}
+      <TopContactBar />
+
       <div className="nirmex-header__inner">
         {/* Left: Brand Logo (prominent & clickable) */}
         <div className="nirmex-header__brand">

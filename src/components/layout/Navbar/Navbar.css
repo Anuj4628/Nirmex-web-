@@ -608,6 +608,7 @@
 /* Tablet & Mobile Breakpoint (1024px and below) - Completely remove Get Quote from header */
 @media (max-width: 1024px) {
   :root {
+    --topbar-height: 32px;
     --navbar-height-desktop: 84px;
     --container-padding: 1.5rem;
   }
@@ -639,6 +640,7 @@
 /* Mobile Small (Below 480px) */
 @media (max-width: 480px) {
   :root {
+    --topbar-height: 30px;
     --navbar-height-desktop: 72px;
     --container-padding: 1rem;
   }
@@ -663,6 +665,7 @@
 /* Micro Mobile (320px - 360px) */
 @media (max-width: 360px) {
   :root {
+    --topbar-height: 28px;
     --navbar-height-desktop: 66px;
     --container-padding: 0.75rem;
   }

@@ -42,9 +42,11 @@
   --font-family-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Header & Navbar Sizing */
+  --topbar-height: 34px;
   --navbar-height-desktop: 94px;
   --navbar-height-compact: 80px;
   --navbar-height-mobile: 74px;
+  --header-total-height: calc(var(--navbar-height-desktop) + var(--topbar-height));
   --container-max-width: 1400px;
   --container-padding: 2.25rem;
 

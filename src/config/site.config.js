@@ -24,6 +24,7 @@ export const SITE_CONFIG = {
     name: 'Mr. Naresh Lodha',
     mobile: '+91 9930395528',
     telUrl: 'tel:+919930395528',
+    whatsappUrl: 'https://wa.me/919930395528',
   },
 
   // Corporate Telephone
