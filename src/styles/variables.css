@@ -43,8 +43,8 @@
 
   /* Header & Navbar Sizing */
   --topbar-height: 34px;
-  --navbar-height-desktop: 94px;
-  --navbar-height-compact: 80px;
+  --navbar-height-desktop: 98px;
+  --navbar-height-compact: 84px;
   --navbar-height-mobile: 74px;
   --header-total-height: calc(var(--navbar-height-desktop) + var(--topbar-height));
   --container-max-width: 1400px;

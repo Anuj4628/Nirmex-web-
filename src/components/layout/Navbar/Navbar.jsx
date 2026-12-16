@@ -263,8 +263,8 @@ export const Navbar = () => {
               src={nirmexLogo}
               alt="Nirmex Metal Industries"
               className="nirmex-header__logo-img"
-              width="290"
-              height="60"
+              width="356"
+              height="74"
             />
           </a>
         </div>
