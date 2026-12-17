@@ -1,7 +1,33 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { buildProductUrl } from '@/utils/seoRouting';
+import { buildProductUrl, normalizeProductSlug } from '@/utils/seoRouting';
+import { isMaterialSupportedForProduct } from '@/config/navigationMatrix.data';
 import './FlangeMaterialSidebar.css';
+
+const MANUFACTURE_DIVISION_SLUGS = new Set([
+  'forged-fittings',
+  'forging',
+  'flanges',
+  'fasteners',
+  'butt-weld-fittings',
+  'pipes-tubes',
+  'sheets-plates',
+  'rods-bars',
+  'ferrule-fittings',
+  'dairy-pharma-fittings',
+]);
+
+const SUPPLIER_DIVISION_SLUGS = new Set([
+  'hose-pipes',
+  'perforated-sheets',
+  'wire-mesh',
+  'circle',
+  'flat-bars',
+  'patapatti-strips',
+  'ring',
+  'coil',
+  'wires',
+]);
 
 /**
  * MASTER CATALOGUE MATERIALS SPECIFICATION
@@ -91,6 +117,12 @@ export const ProductMaterialSidebar = ({
   className = '',
 }) => {
   const productDisplayName = getProductDisplayName(activeProductSlug, productName);
+  const normProd = normalizeProductSlug(activeProductSlug);
+  const shouldFilterSidebar =
+    MANUFACTURE_DIVISION_SLUGS.has(normProd) || SUPPLIER_DIVISION_SLUGS.has(normProd);
+  const visibleMaterials = shouldFilterSidebar
+    ? MASTER_MATERIALS.filter((mat) => isMaterialSupportedForProduct(mat.slug, normProd))
+    : MASTER_MATERIALS;
 
   return (
     <aside
@@ -103,7 +135,7 @@ export const ProductMaterialSidebar = ({
           <span>SELECT {productDisplayName.toUpperCase()} MATERIAL:</span>
         </div>
         <div className="nirmex-flange-mobile-nav__track">
-          {MASTER_MATERIALS.map((mat) => {
+          {visibleMaterials.map((mat) => {
             const isActive = isMaterialActive(mat, activeMaterialSlug);
             return (
               <NavLink
@@ -135,7 +167,7 @@ export const ProductMaterialSidebar = ({
 
         <nav className="nirmex-flange-sidebar__nav">
           <ul className="nirmex-flange-sidebar__list" role="list">
-            {MASTER_MATERIALS.map((mat, index) => {
+            {visibleMaterials.map((mat, index) => {
               const isActive = isMaterialActive(mat, activeMaterialSlug);
               const label = `${mat.name} ${productDisplayName}`;
 

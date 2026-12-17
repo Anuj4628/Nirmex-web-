@@ -54,6 +54,10 @@ export const MASTER_MATERIALS = [
       'hose-pipes',
       'perforated-sheets',
       'wire-mesh',
+      'patapatti-strips',
+      'ring',
+      'coil',
+      'wires',
     ],
   },
   {
@@ -77,8 +81,17 @@ export const MASTER_MATERIALS = [
       'pipes-tubes',
       'sheets-plates',
       'rods-bars',
+      'ferrule-fittings',
+      'dairy-pharma-fittings',
       'circle',
       'flat-bars',
+      'hose-pipes',
+      'perforated-sheets',
+      'wire-mesh',
+      'patapatti-strips',
+      'ring',
+      'coil',
+      'wires',
     ],
   },
   {
@@ -102,6 +115,7 @@ export const MASTER_MATERIALS = [
       'pipes-tubes',
       'sheets-plates',
       'rods-bars',
+      'ferrule-fittings',
       'flat-bars',
     ],
   },
@@ -126,7 +140,17 @@ export const MASTER_MATERIALS = [
       'pipes-tubes',
       'sheets-plates',
       'rods-bars',
+      'ferrule-fittings',
+      'dairy-pharma-fittings',
       'flat-bars',
+      'circle',
+      'hose-pipes',
+      'perforated-sheets',
+      'wire-mesh',
+      'patapatti-strips',
+      'ring',
+      'coil',
+      'wires',
     ],
   },
   {
@@ -148,8 +172,17 @@ export const MASTER_MATERIALS = [
       'pipes-tubes',
       'sheets-plates',
       'rods-bars',
+      'ferrule-fittings',
+      'dairy-pharma-fittings',
       'circle',
       'flat-bars',
+      'hose-pipes',
+      'perforated-sheets',
+      'wire-mesh',
+      'patapatti-strips',
+      'ring',
+      'coil',
+      'wires',
     ],
   },
   {
@@ -173,8 +206,17 @@ export const MASTER_MATERIALS = [
       'pipes-tubes',
       'sheets-plates',
       'rods-bars',
+      'ferrule-fittings',
+      'dairy-pharma-fittings',
       'circle',
       'flat-bars',
+      'hose-pipes',
+      'perforated-sheets',
+      'wire-mesh',
+      'patapatti-strips',
+      'ring',
+      'coil',
+      'wires',
     ],
   },
   {
@@ -198,8 +240,17 @@ export const MASTER_MATERIALS = [
       'pipes-tubes',
       'sheets-plates',
       'rods-bars',
+      'ferrule-fittings',
+      'dairy-pharma-fittings',
       'circle',
       'flat-bars',
+      'hose-pipes',
+      'perforated-sheets',
+      'wire-mesh',
+      'patapatti-strips',
+      'ring',
+      'coil',
+      'wires',
     ],
   },
   {
@@ -223,8 +274,16 @@ export const MASTER_MATERIALS = [
       'pipes-tubes',
       'sheets-plates',
       'rods-bars',
+      'ferrule-fittings',
       'circle',
       'flat-bars',
+      'hose-pipes',
+      'perforated-sheets',
+      'wire-mesh',
+      'patapatti-strips',
+      'ring',
+      'coil',
+      'wires',
     ],
   },
   {
@@ -248,8 +307,17 @@ export const MASTER_MATERIALS = [
       'pipes-tubes',
       'sheets-plates',
       'rods-bars',
+      'ferrule-fittings',
+      'dairy-pharma-fittings',
       'circle',
       'flat-bars',
+      'hose-pipes',
+      'perforated-sheets',
+      'wire-mesh',
+      'patapatti-strips',
+      'ring',
+      'coil',
+      'wires',
     ],
   },
   {
@@ -273,8 +341,17 @@ export const MASTER_MATERIALS = [
       'pipes-tubes',
       'sheets-plates',
       'rods-bars',
+      'ferrule-fittings',
+      'dairy-pharma-fittings',
       'circle',
       'flat-bars',
+      'hose-pipes',
+      'perforated-sheets',
+      'wire-mesh',
+      'patapatti-strips',
+      'ring',
+      'coil',
+      'wires',
     ],
   },
   {
@@ -300,6 +377,13 @@ export const MASTER_MATERIALS = [
       'rods-bars',
       'circle',
       'flat-bars',
+      'hose-pipes',
+      'perforated-sheets',
+      'wire-mesh',
+      'patapatti-strips',
+      'ring',
+      'coil',
+      'wires',
     ],
   },
   {
@@ -324,6 +408,11 @@ export const MASTER_MATERIALS = [
       'sheets-plates',
       'rods-bars',
       'flat-bars',
+      'circle',
+      'perforated-sheets',
+      'patapatti-strips',
+      'coil',
+      'wires',
     ],
   },
 ];
@@ -421,6 +510,76 @@ export const getMaterialProductUrl = (materialSlug, productSlug) => {
  */
 export const getGradeDetailUrl = (materialSlug, productSlug, gradeSlug) => {
   return buildProductUrl({ product: productSlug, material: materialSlug, grade: gradeSlug });
+};
+
+/**
+ * Resolves a human-readable popularGrade label from MASTER_MATERIALS into a valid
+ * { productSlug, gradeSlug } pair so chips on MaterialPage never generate broken links.
+ */
+export const resolvePopularGradeTarget = (materialSlug, label) => {
+  const s = (label || '').toLowerCase().trim();
+  const matSlug = findMasterMaterial(materialSlug)?.slug || materialSlug;
+
+  // Carbon Steel mappings
+  if (s === 'a105') return { productSlug: 'flanges', gradeSlug: 'a105' };
+  if (s === 'a350 lf2') return { productSlug: 'flanges', gradeSlug: 'a350-lf2' };
+  if (s === 'a106 gr. b') return { productSlug: 'pipes-tubes', gradeSlug: 'a106-gr-b' };
+  if (s === 'a234 wpb') return { productSlug: 'butt-weld-fittings', gradeSlug: 'a234-wpb' };
+  if (s === 'a694 f52') return { productSlug: 'flanges', gradeSlug: 'a694-f52' };
+  if (s === 'a193 b7') return { productSlug: 'fasteners', gradeSlug: 'a193-b7' };
+
+  // Copper mappings
+  if (s.includes('c70600') || s.includes('90/10')) return { productSlug: 'flanges', gradeSlug: 'c70600' };
+  if (s.includes('c71500') || s.includes('70/30')) return { productSlug: 'flanges', gradeSlug: 'c71500' };
+  if (s.includes('c46400') || s.includes('naval brass')) return { productSlug: 'flanges', gradeSlug: 'naval-brass' };
+  if (s.includes('c11000')) return { productSlug: 'flanges', gradeSlug: 'c11000' };
+
+  // Duplex & Super Duplex mappings
+  if (s.includes('s31803') || s.includes('f51')) return { productSlug: 'flanges', gradeSlug: 'f51' };
+  if (s.includes('s32205') || s.includes('2205')) return { productSlug: 'flanges', gradeSlug: 'f60' };
+  if (s.includes('s32750') || s.includes('2507') || s.includes('f53')) return { productSlug: 'flanges', gradeSlug: 'f53' };
+  if (s.includes('s32760') || s.includes('f55')) return { productSlug: 'flanges', gradeSlug: 'f55' };
+
+  // Alloy Steel mappings
+  if (s === 'p11' || s === 'p22' || s === 'p91') return { productSlug: 'pipes-tubes', gradeSlug: s };
+  if (s === 'b16') return { productSlug: 'fasteners', gradeSlug: 'a193-b16' };
+
+  // Nickel / Inconel / Monel / Hastelloy / Titanium / High-Alloy / Aluminium
+  if (s.includes('nickel 200')) return { productSlug: 'flanges', gradeSlug: 'nickel-200' };
+  if (s.includes('incoloy 800')) return { materialSlug: 'nickel-alloy', productSlug: 'flanges', gradeSlug: 'incoloy-800' };
+  if (s.includes('incoloy 825')) return { materialSlug: 'nickel-alloy', productSlug: 'flanges', gradeSlug: 'incoloy-825' };
+  if (s.includes('inconel 625')) return { productSlug: matSlug === 'nickel-alloy' ? 'forging' : 'flanges', gradeSlug: 'inconel-625' };
+  if (s.includes('inconel 718')) return { productSlug: matSlug === 'nickel-alloy' ? 'rods-bars' : 'flanges', gradeSlug: 'inconel-718' };
+  if (s.includes('inconel 601')) return { productSlug: 'pipes-tubes', gradeSlug: 'inconel-601' };
+  if (s.includes('inconel 600')) return { productSlug: 'flanges', gradeSlug: 'inconel-600' };
+  if (s.includes('monel 400')) return { productSlug: matSlug === 'nickel-alloy' ? 'forging' : 'flanges', gradeSlug: 'monel-400' };
+  if (s.includes('monel k-500')) return { productSlug: 'flanges', gradeSlug: 'monel-k500' };
+  if (s.includes('c-276') || s.includes('c276')) return { productSlug: matSlug === 'nickel-alloy' ? 'forging' : 'flanges', gradeSlug: 'hastelloy-c276' };
+  if (s.includes('c-22')) return { productSlug: 'flanges', gradeSlug: 'hastelloy-c22' };
+  if (s.includes('b-2')) return { productSlug: 'flanges', gradeSlug: 'hastelloy-b2' };
+  if (s.startsWith('grade 1')) return { productSlug: 'flanges', gradeSlug: 'grade-1' };
+  if (s.startsWith('grade 2')) return { productSlug: 'flanges', gradeSlug: 'grade-2' };
+  if (s.startsWith('grade 5')) return { productSlug: 'flanges', gradeSlug: 'grade-5' };
+  if (s.startsWith('grade 7')) return { productSlug: 'flanges', gradeSlug: 'grade-7' };
+  if (s.includes('sanicro 28') || s === 'alloy 28') return { productSlug: 'flanges', gradeSlug: 'alloy-28' };
+  if (s === 'alloy 20') return { productSlug: 'flanges', gradeSlug: 'alloy-20' };
+  if (s === 'smo 254') return { productSlug: 'flanges', gradeSlug: 'smo-254' };
+  if (s === 'al-6xn') return { productSlug: 'flanges', gradeSlug: 'al-6xn' };
+  if (s === '5086') return { productSlug: 'sheets-plates', gradeSlug: '5086' };
+  if (s === '2014') return { productSlug: 'rods-bars', gradeSlug: '2014' };
+
+  return { productSlug: 'flanges', gradeSlug: s.replace(/\s+/g, '-') };
+};
+
+export const isMaterialSupportedForProduct = (materialSlug, productSlug) => {
+  const mat = findMasterMaterial(materialSlug);
+  if (!mat) return false;
+  const normProd = normalizeProductSlug(productSlug);
+  return Boolean(
+    mat.supportedProductSlugs &&
+      (mat.supportedProductSlugs.includes(productSlug) ||
+        mat.supportedProductSlugs.includes(normProd))
+  );
 };
 
 const matchMaterial = (matDef, matItem) => {
@@ -607,6 +766,8 @@ export default {
   getProductPageUrl,
   getMaterialProductUrl,
   getGradeDetailUrl,
+  resolvePopularGradeTarget,
+  isMaterialSupportedForProduct,
   getProductsForMaterial,
   getMaterialsForProduct,
   getRelatedProductsInMaterial,

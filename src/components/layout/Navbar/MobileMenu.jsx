@@ -90,13 +90,15 @@ export const MobileMenu = ({
 
   const handleQuoteClick = (e) => {
     e.preventDefault();
-    const contactEl = document.querySelector('#contact');
-    if (contactEl && window.location.pathname === '/') {
-      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      navigate('/contact');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.location.pathname === '/contact') {
+      const formEl = document.querySelector('#enquiry-form');
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        onClose();
+        return;
+      }
     }
+    navigate('/contact#enquiry-form');
     onClose();
   };
 

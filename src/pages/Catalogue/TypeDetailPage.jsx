@@ -11,6 +11,7 @@ import {
 import { getFlangeMaterialData } from '@/config/flangeMaterials.data';
 import { buildProductUrl } from '@/utils/seoRouting';
 import SEO from '@/components/common/SEO';
+import { SITE_CONFIG } from '@/config/site.config';
 import ProductMaterialSidebar from '@/components/catalogue/FlangeMaterialSidebar/FlangeMaterialSidebar';
 import MaterialEnquiryModal from '@/components/products/MaterialEnquiryModal/MaterialEnquiryModal';
 import CTASection from '@/components/home/CTA';
@@ -178,7 +179,7 @@ export const TypeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPro
                     </button>
 
                     <a
-                      href={`https://wa.me/919619806901?text=${encodeURIComponent(`Hello Nirmex Metal, I am inquiring about: ${currentMaterialName} ${currentType.name}. Please share technical dimensions and quote.`)}`}
+                      href={`${SITE_CONFIG.contactPerson.whatsappUrl}?text=${encodeURIComponent(`Hello Nirmex Metal, I am inquiring about: ${currentMaterialName} ${currentType.name}. Please share technical dimensions and quote.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="nirmex-btn nirmex-btn--wa"
@@ -354,6 +355,9 @@ export const TypeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPro
         onClose={() => setIsModalOpen(false)}
         material={{
           name: `${currentMaterialName} ${currentType.name}`,
+          productName: currentType.name,
+          materialName: currentMaterialName,
+          gradeName: propGradeSlug ? propGradeSlug.toUpperCase() : '',
           image: currentType.image,
           grades: isFlange
             ? flangeData.availableGrades.map((g) => g.slug.toUpperCase()).join(', ')

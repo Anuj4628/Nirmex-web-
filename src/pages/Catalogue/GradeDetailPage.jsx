@@ -3,12 +3,14 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   getCompositeProduct,
   getGradeBySlug,
-  getGradesForMaterial,
+  getGradeForProductMaterial,
+  getGradesForProductMaterial,
   PRODUCT_TAXONOMY,
 } from '@/config/catalogue.data';
 import { getFlangeMaterialData } from '@/config/flangeMaterials.data';
 import { buildProductUrl } from '@/utils/seoRouting';
 import SEO from '@/components/common/SEO';
+import { SITE_CONFIG } from '@/config/site.config';
 import ProductMaterialSidebar from '@/components/catalogue/FlangeMaterialSidebar/FlangeMaterialSidebar';
 import MaterialEnquiryModal from '@/components/products/MaterialEnquiryModal/MaterialEnquiryModal';
 import CTASection from '@/components/home/CTA';
@@ -33,38 +35,29 @@ export const GradeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPr
   const productSlug = propProdSlug || prodParam || 'flanges';
   const activeGradeSlug = propGradeSlug || paramGradeSlug || '304';
 
-  const isFlange = productSlug === 'flanges';
-  const flangeData = isFlange ? getFlangeMaterialData(materialSlug) : null;
+  const flangeData = productSlug === 'flanges' ? getFlangeMaterialData(materialSlug) : null;
+  const isFlange = Boolean(flangeData);
 
   const composite = getCompositeProduct(materialSlug, productSlug);
   const { material, taxonomy, heroImage } = composite;
 
-  // Retrieve grade details
-  const fallbackGrade = isFlange && flangeData.availableGrades.length > 0
-    ? {
-        slug: flangeData.availableGrades[0].slug,
-        designation: flangeData.availableGrades[0].code,
-        family: `${flangeData.materialName} Alloy Grade`,
-        standard: flangeData.standards,
-        overview: flangeData.availableGrades[0].desc,
-        chemicalComp: { Base: flangeData.materialName, Balance: 'ASTM Standard' },
-        mechanicalProps: { tensile: '≥ 485 MPa', yield: '≥ 205 MPa', elongation: '≥ 25%' },
-        thermalLimits: '-29°C to 450°C',
-        corrosionNotes: `Engineered for high resistance in ${flangeData.materialName.toLowerCase()} environments.`,
-        equivalents: { uns: flangeData.availableGrades[0].code, din: 'DIN / EN Verified' },
-        applications: ['Process piping', 'High-pressure transmission', 'Offshore platforms'],
-      }
-    : composite.grades[0];
+  const resolvedProdSlug = isFlange ? 'flanges' : taxonomy.slug;
+  const resolvedMatSlug = isFlange ? flangeData.slug : material.slug;
 
-  const grade = getGradeBySlug(activeGradeSlug) || fallbackGrade;
-  
   const allGrades = isFlange
     ? flangeData.availableGrades.map((g) => ({
         slug: g.slug,
         designation: g.code,
         standard: g.code.split(' ')[0] + ' ' + (g.code.split(' ')[1] || ''),
       }))
-    : getGradesForMaterial(material.slug);
+    : getGradesForProductMaterial(resolvedProdSlug, resolvedMatSlug);
+
+  // Retrieve genuine product- & material-aware grade details
+  const grade =
+    getGradeForProductMaterial(activeGradeSlug, resolvedMatSlug, resolvedProdSlug) ||
+    getGradeBySlug(activeGradeSlug) ||
+    composite.grades[0] ||
+    getGradeForProductMaterial(allGrades[0]?.slug, resolvedMatSlug, resolvedProdSlug);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const contentRef = useRef(null);
@@ -172,7 +165,7 @@ export const GradeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPr
                   </button>
 
                   <a
-                    href={`https://wa.me/919619806901?text=${encodeURIComponent(`Hello Nirmex Metal, I am inquiring about: Grade ${grade.designation || grade.slug.toUpperCase()} for ${currentMaterialName} ${isFlange ? 'Flanges' : taxonomy.name}. Please share technical data sheet and pricing.`)}`}
+                    href={`${SITE_CONFIG.contactPerson.whatsappUrl}?text=${encodeURIComponent(`Hello Nirmex Metal, I am inquiring about: Grade ${grade.designation || grade.slug.toUpperCase()} for ${currentMaterialName} ${isFlange ? 'Flanges' : taxonomy.name}. Please share technical data sheet and pricing.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="nirmex-btn nirmex-btn--wa"
@@ -265,6 +258,18 @@ export const GradeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPr
                           <td>{grade.mechanicalProps.elongation}</td>
                         </tr>
                       )}
+                      {grade.mechanicalProps.impactToughness && (
+                        <tr>
+                          <th scope="row">Impact Toughness (Charpy V-Notch)</th>
+                          <td><strong>{grade.mechanicalProps.impactToughness}</strong></td>
+                        </tr>
+                      )}
+                      {grade.mechanicalProps.proofLoad && (
+                        <tr>
+                          <th scope="row">Proof Load Verification</th>
+                          <td><strong>{grade.mechanicalProps.proofLoad}</strong></td>
+                        </tr>
+                      )}
                       {grade.mechanicalProps.hardness && (
                         <tr>
                           <th scope="row">Hardness Limit</th>
@@ -273,6 +278,41 @@ export const GradeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPr
                       )}
                     </tbody>
                   </table>
+                </div>
+              </section>
+            )}
+
+            {/* Product Form, Material Overview & Manufacturing Information */}
+            {(grade.manufacturingInfo || grade.availableSpecs || material.description) && (
+              <section className="nirmex-tech-details-sec" aria-labelledby="mfg-spec-heading">
+                <div className="nirmex-tech-details-sec__header">
+                  <span className="nirmex-tech-dot" aria-hidden="true" />
+                  <h3 id="mfg-spec-heading" className="nirmex-tech-title">
+                    Product Manufacturing, Material Profile &amp; Supply Specifications
+                  </h3>
+                </div>
+
+                <div className="nirmex-notes-grid">
+                  {grade.productOverview && (
+                    <div className="nirmex-note-card">
+                      <h4 className="nirmex-note-card__title">Product Overview &amp; Process</h4>
+                      <p className="nirmex-note-card__text">
+                        {grade.productOverview} {grade.manufacturingInfo || ''}
+                      </p>
+                    </div>
+                  )}
+                  {material.description && (
+                    <div className="nirmex-note-card">
+                      <h4 className="nirmex-note-card__title">{currentMaterialName} Material Overview</h4>
+                      <p className="nirmex-note-card__text">{material.description}</p>
+                    </div>
+                  )}
+                  {grade.availableSpecs && (
+                    <div className="nirmex-note-card">
+                      <h4 className="nirmex-note-card__title">Dimensional Standards &amp; Supply Scope</h4>
+                      <p className="nirmex-note-card__text">{grade.availableSpecs}</p>
+                    </div>
+                  )}
                 </div>
               </section>
             )}
@@ -361,6 +401,9 @@ export const GradeDetailPage = ({ materialSlug: propMatSlug, productSlug: propPr
         onClose={() => setIsModalOpen(false)}
         material={{
           name: `${currentMaterialName} Grade ${grade.slug.toUpperCase()} ${isFlange ? 'Flanges' : taxonomy.name}`,
+          productName: isFlange ? 'Flanges' : (taxonomy.displayName || taxonomy.name),
+          materialName: currentMaterialName,
+          gradeName: grade.designation || grade.slug.toUpperCase(),
           image: isFlange ? flangeData.heroImage : heroImage,
           grades: grade.slug.toUpperCase(),
           standards: grade.standard || (isFlange ? flangeData.standards : composite.standards),

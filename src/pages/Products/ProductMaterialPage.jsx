@@ -346,7 +346,15 @@ export const ProductMaterialPage = ({ productSlug: propProdSlug } = {}) => {
       <MaterialEnquiryModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        material={selectedMaterial}
+        material={
+          selectedMaterial
+            ? {
+                ...selectedMaterial,
+                productName: category?.name || '',
+                materialName: selectedMaterial.name,
+              }
+            : null
+        }
         category={category}
       />
     </div>

@@ -327,10 +327,28 @@
   flex: 1;
 }
 
-.nirmex-material-modal__btn--submit:hover {
+.nirmex-material-modal__btn--submit:hover:not(:disabled) {
   background-color: #C50100;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(225, 6, 0, 0.25);
+}
+
+.nirmex-material-modal__btn--submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.nirmex-material-modal__error {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #FCA5A5;
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 10px;
 }
 
 .nirmex-material-modal__btn--wa-small {

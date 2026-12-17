@@ -15,12 +15,17 @@ import './GradeBadgeList.css';
 export const GradeBadgeList = ({
   grades = [],
   materialSlug,
+  activeMaterialSlug,
   productSlug,
+  activeProductSlug,
   activeGradeSlug = null,
   title = 'Available Grades & Material Specifications',
   subtitle = 'Select any certified grade to inspect mechanical properties, chemical composition, and ASTM/ASME standards.',
 }) => {
   if (!grades || grades.length === 0) return null;
+
+  const resolvedMaterialSlug = activeMaterialSlug || materialSlug || 'stainless-steel';
+  const resolvedProductSlug = activeProductSlug || productSlug || 'flanges';
 
   return (
     <section className="nirmex-grades-sec" aria-labelledby="grades-heading">
@@ -38,8 +43,8 @@ export const GradeBadgeList = ({
         {grades.map((grade) => {
           const isActive = activeGradeSlug && activeGradeSlug.toLowerCase() === grade.slug.toLowerCase();
           const targetUrl = buildProductUrl({
-            product: productSlug,
-            material: materialSlug,
+            product: resolvedProductSlug,
+            material: resolvedMaterialSlug,
             grade: grade.slug,
           });
 

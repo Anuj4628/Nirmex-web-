@@ -58,8 +58,8 @@ export const SITE_CONFIG = {
     },
     enquiry: {
       label: 'General Enquiry',
-      email: 'info@nirmexmetal.com',
-      mailtoUrl: 'mailto:info@nirmexmetal.com',
+      email: 'sales.nirmexmetalind@gmail.com',
+      mailtoUrl: 'mailto:sales.nirmexmetalind@gmail.com',
     },
   },
 

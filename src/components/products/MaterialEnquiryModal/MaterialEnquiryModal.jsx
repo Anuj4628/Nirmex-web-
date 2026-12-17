@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import EnquiryChannelModal from '@/components/common/EnquiryChannelModal/EnquiryChannelModal';
+import { OFFICIAL_WHATSAPP_URL } from '@/utils/enquiryChannels';
 import './MaterialEnquiryModal.css';
 
 /**
@@ -23,11 +25,14 @@ export const MaterialEnquiryModal = ({
     quantity: '',
     notes: '',
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [channelModalOpen, setChannelModalOpen] = useState(false);
+  const [readyEnquiry, setReadyEnquiry] = useState(null);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     if (!isOpen) {
-      setIsSubmitted(false);
+      setChannelModalOpen(false);
+      setSubmitError('');
       return;
     }
 
@@ -35,7 +40,7 @@ export const MaterialEnquiryModal = ({
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !channelModalOpen) {
         onClose();
       }
     };
@@ -45,13 +50,54 @@ export const MaterialEnquiryModal = ({
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, channelModalOpen]);
 
   if (!isOpen || !material) return null;
 
+  const updateField = (field, value) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (submitError) {
+      setSubmitError('');
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    if (channelModalOpen) return;
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedPhone = formData.phone.trim();
+    const trimmedNotes = formData.notes.trim();
+
+    if (trimmedName.length < 2) {
+      setSubmitError('Please enter your full name (at least 2 characters).');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setSubmitError('Please enter a valid email address.');
+      return;
+    }
+    if (trimmedPhone.replace(/\D/g, '').length < 6) {
+      setSubmitError('Please enter a valid phone / WhatsApp number.');
+      return;
+    }
+
+    setSubmitError('');
+    setReadyEnquiry({
+      name: trimmedName,
+      email: trimmedEmail,
+      phone: trimmedPhone,
+      productCategory: category?.division || '',
+      product: material.productName || category?.name || material.name,
+      material: material.materialName || material.name,
+      grade: material.gradeName || material.grades || '',
+      standards: material.standards || '',
+      message: trimmedNotes,
+      sourcePage: `${category?.division ? `${category.division} – ` : ''}${material.name}`,
+      sourceUrl: typeof window !== 'undefined' ? window.location.href : '',
+    });
+    setChannelModalOpen(true);
   };
 
   const whatsappMessage = encodeURIComponent(
@@ -131,37 +177,7 @@ export const MaterialEnquiryModal = ({
 
           {/* Right Column: Instant Quotation Enquiry Form */}
           <div className="nirmex-material-modal__col-form">
-            {isSubmitted ? (
-              <div className="nirmex-material-modal__success">
-                <div className="nirmex-material-modal__success-icon" aria-hidden="true">
-                  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </div>
-                <h3 className="nirmex-material-modal__success-title">Enquiry Received</h3>
-                <p className="nirmex-material-modal__success-text">
-                  Thank you. Our technical sales team has received your enquiry for <strong>{material.name}</strong> and will furnish certified pricing and mill delivery schedules within 2 to 4 business hours.
-                </p>
-                <div className="nirmex-material-modal__success-actions">
-                  <a
-                    href={`https://wa.me/919619806901?text=${whatsappMessage}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nirmex-material-modal__btn nirmex-material-modal__btn--wa"
-                  >
-                    <span>Instant WhatsApp Chat</span>
-                  </a>
-                  <button
-                    type="button"
-                    className="nirmex-material-modal__btn nirmex-material-modal__btn--secondary"
-                    onClick={onClose}
-                  >
-                    Close Window
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form className="nirmex-material-modal__form" onSubmit={handleSubmit}>
+            <form className="nirmex-material-modal__form" onSubmit={handleSubmit} noValidate>
                 <div className="nirmex-material-modal__form-header">
                   <h3 className="nirmex-material-modal__form-title">Request Quotation &amp; Stock Availability</h3>
                   <p className="nirmex-material-modal__form-sub">
@@ -193,7 +209,7 @@ export const MaterialEnquiryModal = ({
                       required
                       placeholder="e.g. Rajesh Kumar"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e) => updateField('name', e.target.value)}
                       className="nirmex-material-modal__input"
                     />
                   </div>
@@ -208,7 +224,7 @@ export const MaterialEnquiryModal = ({
                       required
                       placeholder="+91 98765 43210"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={(e) => updateField('phone', e.target.value)}
                       className="nirmex-material-modal__input"
                     />
                   </div>
@@ -224,7 +240,7 @@ export const MaterialEnquiryModal = ({
                     required
                     placeholder="purchase@company.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) => updateField('email', e.target.value)}
                     className="nirmex-material-modal__input"
                   />
                 </div>
@@ -238,10 +254,16 @@ export const MaterialEnquiryModal = ({
                     rows="3"
                     placeholder="Specify sizes, wall thickness, pressure ratings, or target delivery date..."
                     value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    onChange={(e) => updateField('notes', e.target.value)}
                     className="nirmex-material-modal__textarea"
                   />
                 </div>
+
+                {submitError && (
+                  <div className="nirmex-material-modal__error" role="alert">
+                    {submitError}
+                  </div>
+                )}
 
                 <div className="nirmex-material-modal__form-actions">
                   <button
@@ -252,7 +274,7 @@ export const MaterialEnquiryModal = ({
                   </button>
 
                   <a
-                    href={`https://wa.me/919619806901?text=${whatsappMessage}`}
+                    href={`${OFFICIAL_WHATSAPP_URL}?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="nirmex-material-modal__btn nirmex-material-modal__btn--wa-small"
@@ -262,10 +284,15 @@ export const MaterialEnquiryModal = ({
                   </a>
                 </div>
               </form>
-            )}
           </div>
         </div>
       </div>
+
+      <EnquiryChannelModal
+        isOpen={channelModalOpen}
+        onClose={() => setChannelModalOpen(false)}
+        enquiry={readyEnquiry}
+      />
     </div>
   );
 };

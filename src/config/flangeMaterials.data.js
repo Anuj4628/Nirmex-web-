@@ -846,6 +846,7 @@ export const FLANGE_MATERIALS_DATA = {
     testCertificates: '100% PMI Tested, Solution Annealed, Ultrasonic Tested, EN 10204 3.1 MTC',
     availableGrades: [
       { slug: 'inconel-600', code: 'Inconel 600 / UNS N06600', desc: 'Nickel-chromium alloy with excellent resistance to high-temperature halogen attack' },
+      { slug: 'inconel-601', code: 'Inconel 601 / UNS N06601', desc: 'Aluminium-modified Ni-Cr superalloy resisting cyclic oxidation up to 1100–1200°C' },
       { slug: 'inconel-625', code: 'Inconel 625 / UNS N06625', desc: 'Mo-Nb strengthened solid solution matrix with total immunity to chloride pitting' },
       { slug: 'inconel-718', code: 'Inconel 718 / UNS N07718', desc: 'Precipitation-hardenable superalloy for cryogenic to 700°C extreme stress service' },
     ],
@@ -1375,9 +1376,11 @@ export const getFlangeMaterialData = (slug) => {
     }
   }
 
-  // Substring match
+  // Substring match (excluding composite specialties like high-alloy or aluminium that do not have dedicated flange pages in FLANGE_MATERIALS_DATA)
   if (s.includes('carbon')) return FLANGE_MATERIALS_DATA['carbon-steel'];
-  if (s.includes('alloy') && !s.includes('nickel') && !s.includes('copper')) return FLANGE_MATERIALS_DATA['alloy-steel'];
+  if (s === 'alloy-steel' || (s.includes('alloy') && !s.includes('nickel') && !s.includes('copper') && !s.includes('high'))) {
+    return FLANGE_MATERIALS_DATA['alloy-steel'];
+  }
   if (s.includes('duplex')) return FLANGE_MATERIALS_DATA['duplex-super-duplex'];
   if (s.includes('monel')) return FLANGE_MATERIALS_DATA['monel'];
   if (s.includes('inconel')) return FLANGE_MATERIALS_DATA['inconel'];
@@ -1385,7 +1388,8 @@ export const getFlangeMaterialData = (slug) => {
   if (s.includes('titanium')) return FLANGE_MATERIALS_DATA['titanium'];
   if (s.includes('copper') || s.includes('cupro')) return FLANGE_MATERIALS_DATA['copper'];
   if (s.includes('nickel')) return FLANGE_MATERIALS_DATA['nickel-alloy'];
+  if (s.includes('stainless')) return FLANGE_MATERIALS_DATA['stainless-steel'];
 
-  return FLANGE_MATERIALS_DATA['stainless-steel'];
+  return null;
 };
 

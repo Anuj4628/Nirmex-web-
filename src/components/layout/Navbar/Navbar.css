@@ -104,17 +104,17 @@
   height: 100%;
 }
 
-/* Smooth Horizontal Sliding Active Royal Blue Top Indicator */
+/* Smooth Horizontal Sliding Active Red Top Indicator */
 .nirmex-nav__active-slider {
   position: absolute;
   top: 0;
   left: 0;
   height: 3px;
-  background-color: #24549A;
+  background-color: var(--color-brand-red, #D71920);
   border-radius: 2px 2px 0 0;
   pointer-events: none;
   z-index: 10;
-  box-shadow: none;
+  box-shadow: 0 2px 8px rgba(215, 25, 32, 0.35);
   transition: transform var(--transition-smooth), 
               width var(--transition-smooth), 
               opacity var(--transition-normal);
@@ -161,7 +161,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background-color: #24549A;
+  background-color: var(--color-brand-red, #D71920);
   border-radius: 2px 2px 0 0;
   opacity: 0;
   transform: scaleX(0);
@@ -170,24 +170,29 @@
   pointer-events: none;
 }
 
-/* Soft Neutral Halo Layer */
+/* Soft Halo Layer */
 .nirmex-nav__halo {
   position: absolute;
   inset: -1px;
   border-radius: calc(var(--radius-md) + 1px);
-  background: transparent;
+  background: radial-gradient(
+    circle at center, 
+    rgba(215, 25, 32, 0.07) 0%, 
+    rgba(18, 59, 115, 0.03) 60%, 
+    transparent 100%
+  );
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-fast);
 }
 
-/* Hover States (Crisp Royal Dark Blue Accent) */
+/* Hover States */
 .nirmex-nav__item:hover {
-  color: #102A56;
-  background-color: #F3F6FA;
-  border-color: #52709B;
+  color: var(--color-brand-red, #D71920);
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(215, 25, 32, 0.2);
   transform: translateY(-2px);
-  box-shadow: none;
+  box-shadow: 0 4px 14px -2px rgba(215, 25, 32, 0.12);
 }
 
 .nirmex-nav__item:hover .nirmex-nav__halo {
@@ -201,11 +206,11 @@
 
 /* Active State */
 .nirmex-nav__item--active {
-  color: #102A56;
+  color: var(--color-brand-navy, #123B73);
   font-weight: 700;
-  background-color: #F3F6FA;
-  border-color: #E2E8F0;
-  box-shadow: none;
+  background-color: rgba(18, 59, 115, 0.04);
+  border-color: rgba(18, 59, 115, 0.12);
+  box-shadow: 0 1px 4px rgba(18, 59, 115, 0.05);
 }
 
 /* Hide individual hover bar when active so active slider takes precedence cleanly */
@@ -214,19 +219,19 @@
 }
 
 .nirmex-nav__item--active:hover {
-  color: #102A56;
-  border-color: #52709B;
+  color: var(--color-brand-red, #D71920);
+  border-color: rgba(215, 25, 32, 0.22);
 }
 
 /* Pressed State */
 .nirmex-nav__item:active {
   transform: translateY(0);
-  box-shadow: none;
+  box-shadow: 0 1px 2px rgba(18, 59, 115, 0.08);
 }
 
 /* Keyboard Focus */
 .nirmex-nav__item:focus-visible {
-  outline: 2px solid #24549A;
+  outline: 2px solid var(--color-brand-blue, #00358A);
   outline-offset: 2px;
 }
 
@@ -236,7 +241,7 @@
   align-items: center;
   justify-content: center;
   margin-left: 6px;
-  color: #52709B;
+  color: #64748B;
   transition: transform 220ms ease, color 220ms ease;
   position: relative;
   z-index: 2;
@@ -244,12 +249,12 @@
 
 .nirmex-nav__chevron--rotated {
   transform: rotate(180deg);
-  color: #24549A;
+  color: var(--color-brand-red, #D71920);
 }
 
 .nirmex-nav__item:hover .nirmex-nav__chevron,
 .nirmex-nav__item--dropdown-active .nirmex-nav__chevron {
-  color: #24549A;
+  color: var(--color-brand-red, #D71920);
 }
 
 /* Mega Menu Anchoring Wrapper */
@@ -302,26 +307,26 @@
 
 .nirmex-header__hamburger:hover {
   background-color: var(--color-bg-subtle);
-  border-color: #52709B;
+  border-color: var(--color-brand-blue, #00358A);
 }
 
 .nirmex-header__hamburger-bar {
   display: block;
   width: 22px;
   height: 2.2px;
-  background-color: #102A56;
+  background-color: var(--color-dark-industrial);
   border-radius: 2px;
   transition: transform var(--transition-fast), opacity var(--transition-fast), background-color var(--transition-fast);
 }
 
 .nirmex-header__hamburger:hover .nirmex-header__hamburger-bar {
-  background-color: #24549A;
+  background-color: var(--color-brand-red, #D71920);
 }
 
 /* Hamburger Morph into X */
 .nirmex-header__hamburger--open .nirmex-header__hamburger-bar:nth-child(1) {
   transform: translateY(7.2px) rotate(45deg);
-  background-color: #24549A;
+  background-color: var(--color-brand-red, #D71920);
 }
 
 .nirmex-header__hamburger--open .nirmex-header__hamburger-bar:nth-child(2) {
@@ -330,7 +335,7 @@
 
 .nirmex-header__hamburger--open .nirmex-header__hamburger-bar:nth-child(3) {
   transform: translateY(-7.2px) rotate(-45deg);
-  background-color: #24549A;
+  background-color: var(--color-brand-red, #D71920);
 }
 
 /* ==========================================================================

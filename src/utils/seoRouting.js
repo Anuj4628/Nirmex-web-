@@ -17,6 +17,7 @@ import {
   FORGED_FITTING_TYPES,
   BUTT_WELD_BASE_TYPES,
   getGradesForMaterial,
+  getGradesForProductMaterial,
   getTypesForProduct,
 } from '@/config/catalogue.data';
 import { MASTER_MATERIALS, findMasterMaterial } from '@/config/navigationMatrix.data';
@@ -144,12 +145,30 @@ export const getValidGrades = (productSlug, materialSlug) => {
   if (normProd === 'flanges') {
     const flangeData = getFlangeMaterialData(normMat);
     if (flangeData && flangeData.availableGrades) {
-      return flangeData.availableGrades.map((g) => ({
-        slug: normalizeGradeSlug(g.slug),
-        code: g.code,
-        desc: g.desc,
-      }));
+      const enriched = getGradesForProductMaterial(normProd, normMat);
+      return flangeData.availableGrades.map((g) => {
+        const gNorm = normalizeGradeSlug(g.slug);
+        const match = enriched.find(
+          (e) => e.slug === gNorm || (e.aliases && e.aliases.includes(gNorm))
+        );
+        return {
+          slug: gNorm,
+          code: g.code,
+          desc: g.desc,
+          aliases: match ? match.aliases : [gNorm],
+        };
+      });
     }
+  }
+
+  const productMatGrades = getGradesForProductMaterial(normProd, normMat);
+  if (productMatGrades && productMatGrades.length > 0) {
+    return productMatGrades.map((g) => ({
+      slug: normalizeGradeSlug(g.slug),
+      code: g.designation || g.slug,
+      desc: g.overview || '',
+      aliases: g.aliases || [normalizeGradeSlug(g.slug)],
+    }));
   }
 
   const catGrades = getGradesForMaterial(normMat);
@@ -158,6 +177,7 @@ export const getValidGrades = (productSlug, materialSlug) => {
       slug: normalizeGradeSlug(g.slug),
       code: g.designation || g.slug,
       desc: g.overview || '',
+      aliases: g.aliases || [normalizeGradeSlug(g.slug)],
     }));
   }
 
@@ -167,6 +187,7 @@ export const getValidGrades = (productSlug, materialSlug) => {
       slug: normalizeGradeSlug(p),
       code: p,
       desc: `${master.name} Grade ${p}`,
+      aliases: [normalizeGradeSlug(p)],
     }));
   }
 
@@ -364,12 +385,15 @@ export const parseProductUrl = (rawPathOrSlug) => {
   // Clean remainder
   const normRemainder = remainderAfterMaterial;
 
-  // A. Check if remainder directly matches a grade
+  // A. Check if remainder directly matches a grade or any verified alias
   for (const g of validGrades) {
     const gSlug = normalizeGradeSlug(g.slug);
     const gCode = normalizeGradeSlug(g.code);
-    if (normRemainder === gSlug || normRemainder === gCode) {
-      matchedGrade = g;
+    const gAliases = (g.aliases || []).map((a) => normalizeGradeSlug(a));
+    if (normRemainder === gSlug || normRemainder === gCode || gAliases.includes(normRemainder)) {
+      matchedGrade = gAliases.includes(normRemainder) && normRemainder !== gSlug
+        ? { ...g, slug: normRemainder }
+        : g;
       break;
     }
   }
@@ -416,8 +440,12 @@ export const parseProductUrl = (rawPathOrSlug) => {
 
   // C. Check composite: Grade + Type (e.g. "304-weld-neck-flanges")
   for (const g of validGrades) {
-    const gKeys = [normalizeGradeSlug(g.slug), normalizeGradeSlug(g.code)];
-    for (const gKey of gKeys) {
+    const gKeys = [
+      normalizeGradeSlug(g.slug),
+      normalizeGradeSlug(g.code),
+      ...((g.aliases || []).map((a) => normalizeGradeSlug(a))),
+    ];
+    for (const gKey of [...new Set(gKeys.filter(Boolean))]) {
       if (normRemainder.startsWith(gKey + '-')) {
         const potentialType = normRemainder.slice(gKey.length + 1);
         for (const t of validTypes) {

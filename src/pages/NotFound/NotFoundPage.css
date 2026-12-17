@@ -75,6 +75,18 @@
   flex-wrap: wrap;
 }
 
+.nirmex-404-actions .nirmex-btn--secondary {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 1px solid #0f172a;
+}
+
+.nirmex-404-actions .nirmex-btn--secondary:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
 .nirmex-404-suggestions {
   display: grid;
   grid-template-columns: 1fr 1fr;

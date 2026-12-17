@@ -7,6 +7,7 @@ import {
   getMaterialProductUrl,
   getGradeDetailUrl,
   getMaterialPageUrl,
+  resolvePopularGradeTarget,
 } from '@/config/navigationMatrix.data';
 import { getMaterialUrl } from '@/utils/seoRouting';
 import SEO from '@/components/common/SEO';
@@ -196,16 +197,19 @@ export const MaterialPage = ({ materialSlug: propMaterialSlug } = {}) => {
                   <div className="nirmex-mat-meta-grades">
                     <span className="nirmex-mat-meta-label">Available Mill Grades:</span>
                     <div className="nirmex-mat-grade-chips">
-                      {material.popularGrades.map((g) => (
-                        <Link
-                          key={g}
-                          to={getGradeDetailUrl(material.slug, 'flanges', g)}
-                          className="nirmex-mat-grade-chip"
-                          title={`View technical specifications for ${material.name} Grade ${g}`}
-                        >
-                          {g}
-                        </Link>
-                      ))}
+                      {material.popularGrades.map((g) => {
+                        const target = resolvePopularGradeTarget(material.slug, g);
+                        return (
+                          <Link
+                            key={g}
+                            to={getGradeDetailUrl(target.materialSlug || material.slug, target.productSlug, target.gradeSlug)}
+                            className="nirmex-mat-grade-chip"
+                            title={`View technical specifications for ${material.name} Grade ${g}`}
+                          >
+                            {g}
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -374,6 +378,8 @@ export const MaterialPage = ({ materialSlug: propMaterialSlug } = {}) => {
         material={{
           id: material.id,
           name: `${material.name} ${selectedProductForModal ? selectedProductForModal.productFamilyName : 'Components'}`,
+          productName: selectedProductForModal ? selectedProductForModal.productFamilyName : 'Industrial Metal Components',
+          materialName: material.name,
           grades: material.popularGrades ? material.popularGrades.join(', ') : '',
         }}
         category={{

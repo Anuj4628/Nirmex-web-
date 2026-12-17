@@ -18,6 +18,7 @@ import {
 } from '@/config/navigationMatrix.data';
 import { buildProductUrl } from '@/utils/seoRouting';
 import SEO from '@/components/common/SEO';
+import { SITE_CONFIG } from '@/config/site.config';
 import ProductMaterialSidebar from '@/components/catalogue/FlangeMaterialSidebar/FlangeMaterialSidebar';
 import GradeBadgeList from '@/components/catalogue/GradeBadgeList/GradeBadgeList';
 import TypeCardGrid from '@/components/catalogue/TypeCardGrid/TypeCardGrid';
@@ -71,13 +72,14 @@ export const ProductDetailPage = ({ materialSlug: propMatSlug, productSlug: prop
     }
   }
 
-  const isFlange = productSlug === 'flanges';
-  const flangeData = isFlange ? getFlangeMaterialData(materialSlug) : null;
+  const flangeData = productSlug === 'flanges' ? getFlangeMaterialData(materialSlug) : null;
+  const isFlange = Boolean(flangeData);
 
   const composite = getCompositeProduct(materialSlug, productSlug);
   const { material, taxonomy, grades, types, heroImage } = composite;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [quoteTarget, setQuoteTarget] = useState(null);
   const contentRef = useRef(null);
 
   useEffect(() => {
@@ -87,7 +89,8 @@ export const ProductDetailPage = ({ materialSlug: propMatSlug, productSlug: prop
     }
   }, [materialSlug, productSlug]);
 
-  const handleOpenQuote = () => {
+  const handleOpenQuote = (productOverride = null) => {
+    setQuoteTarget(productOverride);
     setIsModalOpen(true);
   };
 
@@ -191,7 +194,7 @@ export const ProductDetailPage = ({ materialSlug: propMatSlug, productSlug: prop
                   <div className="nirmex-prod-hero-card__actions">
                     <button
                       type="button"
-                      onClick={handleOpenQuote}
+                      onClick={() => handleOpenQuote()}
                       className="nirmex-btn nirmex-btn--primary"
                     >
                       <span>Request Quotation</span>
@@ -202,7 +205,7 @@ export const ProductDetailPage = ({ materialSlug: propMatSlug, productSlug: prop
                     </button>
 
                     <a
-                      href={`https://wa.me/919619806901?text=${encodeURIComponent(`Hello Nirmex Metal, I am inquiring about: ${isFlange ? flangeData.pageHeading : `${material.name} ${taxonomy.displayName || taxonomy.name}`}. Please share technical catalog and stock availability.`)}`}
+                      href={`${SITE_CONFIG.contactPerson.whatsappUrl}?text=${encodeURIComponent(`Hello Nirmex Metal, I am inquiring about: ${isFlange ? flangeData.pageHeading : `${material.name} ${taxonomy.displayName || taxonomy.name}`}. Please share technical catalog and stock availability.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="nirmex-btn nirmex-btn--wa"
@@ -236,14 +239,14 @@ export const ProductDetailPage = ({ materialSlug: propMatSlug, productSlug: prop
                   designation: g.code,
                   standard: g.code.split(' ')[0] + ' ' + (g.code.split(' ')[1] || ''),
                 }))}
-                activeMaterialSlug={flangeData.slug}
-                activeProductSlug="flanges"
+                materialSlug={flangeData.slug}
+                productSlug="flanges"
               />
             ) : grades.length > 0 ? (
               <GradeBadgeList
                 grades={grades}
-                activeMaterialSlug={material.slug}
-                activeProductSlug={taxonomy.slug}
+                materialSlug={material.slug}
+                productSlug={taxonomy.slug}
               />
             ) : null}
 
@@ -437,7 +440,7 @@ export const ProductDetailPage = ({ materialSlug: propMatSlug, productSlug: prop
                           <button
                             type="button"
                             className="nirmex-cross-card__quote-btn"
-                            onClick={handleOpenQuote}
+                            onClick={() => handleOpenQuote(relProd)}
                           >
                             Quote
                           </button>
@@ -499,16 +502,29 @@ export const ProductDetailPage = ({ materialSlug: propMatSlug, productSlug: prop
       {/* Interactive Material & Product Enquiry Dialog */}
       <MaterialEnquiryModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={() => {
+          setIsModalOpen(false);
+          setQuoteTarget(null);
+        }}
         material={{
-          name: isFlange ? `${flangeData.materialName} Flanges` : `${material.name} ${taxonomy.displayName || taxonomy.name}`,
-          image: isFlange ? flangeData.heroImage : heroImage,
+          name: quoteTarget
+            ? `${currentMaterialName} ${quoteTarget.name}`
+            : isFlange
+              ? `${flangeData.materialName} Flanges`
+              : `${material.name} ${taxonomy.displayName || taxonomy.name}`,
+          productName: quoteTarget ? quoteTarget.name : currentProdDisplayName,
+          materialName: currentMaterialName,
+          image: quoteTarget ? quoteTarget.image : (isFlange ? flangeData.heroImage : heroImage),
           grades: isFlange ? flangeData.availableGrades.map((g) => g.slug.toUpperCase()).join(', ') : grades.map((g) => g.slug.toUpperCase()).join(', '),
           standards: isFlange ? flangeData.standards : composite.standards,
         }}
         category={{
           division: isFlange ? 'Manufacture Division' : taxonomy.categoryDivision,
-          name: isFlange ? `${flangeData.materialName} Flanges` : `${material.name} ${taxonomy.name}`,
+          name: quoteTarget
+            ? `${currentMaterialName} ${quoteTarget.name}`
+            : isFlange
+              ? `${flangeData.materialName} Flanges`
+              : `${material.name} ${taxonomy.name}`,
         }}
       />
     </div>

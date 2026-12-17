@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import CTASection from '@/components/home/CTA';
 import SEO from '@/components/common/SEO';
+import EnquiryChannelModal from '@/components/common/EnquiryChannelModal/EnquiryChannelModal';
 import contactHeroImg from '@/assets/images/contact-hero-industrial.jpg';
 import './ContactPage.css';
 
@@ -31,7 +33,7 @@ const FAQ_ITEMS = [
     id: 'faq-1',
     question: 'How can I enquire about a product?',
     answer:
-      'Use the enquiry form to provide your contact details, select a product category, and describe your requirements. You can then choose WhatsApp or Gmail to prepare your enquiry directly.',
+      'Use the enquiry form on this page to enter your contact details, select a product category, and describe your specifications. Submitting the form lets you send your pre-filled enquiry immediately via Gmail or WhatsApp.',
   },
   {
     id: 'faq-2',
@@ -60,6 +62,8 @@ const FAQ_ITEMS = [
 ];
 
 export const ContactPage = () => {
+  const location = useLocation();
+
   // Toast Notification state
   const [toastMessage, setToastMessage] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
@@ -75,10 +79,24 @@ export const ContactPage = () => {
   });
 
   const [formErrors, setFormErrors] = useState({});
-  const [choiceModalOpen, setChoiceModalOpen] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [channelModalOpen, setChannelModalOpen] = useState(false);
+  const [readyEnquiry, setReadyEnquiry] = useState(null);
 
   // FAQ Accordion State (first item open by default)
   const [openFaqId, setOpenFaqId] = useState('faq-1');
+
+  useEffect(() => {
+    if (location.hash === '#enquiry-form') {
+      const formEl = document.querySelector('#enquiry-form');
+      if (formEl) {
+        const timer = setTimeout(() => {
+          formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [location.hash]);
 
   // Copy to clipboard utility with user feedback
   const handleCopy = (text, label) => {
@@ -133,11 +151,14 @@ export const ContactPage = () => {
     if (formErrors[name]) {
       setFormErrors((prev) => ({ ...prev, [name]: '' }));
     }
+    if (submitError) setSubmitError('');
   };
 
-  // Form Validation & Submit
+  // Form Validation & Open Gmail / WhatsApp Selector Modal
   const handleFormSubmit = (e) => {
     e.preventDefault();
+    if (channelModalOpen) return;
+
     const errors = {};
 
     if (!formData.fullName.trim()) {
@@ -166,48 +187,23 @@ export const ContactPage = () => {
 
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
+      setSubmitError('Please review the highlighted fields before continuing.');
       return;
     }
 
     setFormErrors({});
-    setChoiceModalOpen(true);
-  };
-
-  // Prepare dispatch message
-  const prepareEnquiryText = () => {
-    return [
-      `Hello Nirmex Metal Industries,`,
-      ``,
-      `I would like to submit an industrial product enquiry:`,
-      `• Name: ${formData.fullName.trim()}`,
-      formData.company.trim() ? `• Company: ${formData.company.trim()}` : null,
-      `• Email: ${formData.email.trim()}`,
-      `• Phone: ${formData.phone.trim()}`,
-      `• Product: ${formData.product}`,
-      `• Requirements: ${formData.message.trim()}`,
-      ``,
-      `Please provide product availability, specification confirmation, and commercial quotation.`,
-    ]
-      .filter((line) => line !== null)
-      .join('\n');
-  };
-
-  // Option 1: WhatsApp
-  const handleSendWhatsApp = () => {
-    const text = prepareEnquiryText();
-    const encoded = encodeURIComponent(text);
-    const waUrl = `https://wa.me/919619806901?text=${encoded}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  // Option 2: Gmail Compose / Mailto
-  const handleSendGmail = () => {
-    const text = prepareEnquiryText();
-    const subject = `New Product Enquiry - ${formData.product || 'Industrial Metal'}`;
-    const encodedSubject = encodeURIComponent(subject);
-    const encodedBody = encodeURIComponent(text);
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=info@nirmexmetal.com&su=${encodedSubject}&body=${encodedBody}`;
-    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    setSubmitError('');
+    setReadyEnquiry({
+      name: formData.fullName.trim(),
+      company: formData.company.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      product: formData.product,
+      message: formData.message.trim(),
+      sourcePage: 'Contact Us – Enquiry Form',
+      sourceUrl: typeof window !== 'undefined' ? window.location.href : '',
+    });
+    setChannelModalOpen(true);
   };
 
   const handleScrollToEnquiry = (e) => {
@@ -591,18 +587,18 @@ export const ContactPage = () => {
               {/* Row 3: General Enquiry */}
               <div className="nirmex-email-row">
                 <span className="nirmex-email-row__channel">General Enquiry</span>
-                <div className="nirmex-email-row__address">info@nirmexmetal.com</div>
+                <div className="nirmex-email-row__address">sales.nirmexmetalind@gmail.com</div>
                 <div className="nirmex-email-row__actions">
                   <button
                     type="button"
                     className="nirmex-card-btn"
-                    onClick={() => handleCopy('info@nirmexmetal.com', 'General Enquiry Email')}
+                    onClick={() => handleCopy('sales.nirmexmetalind@gmail.com', 'General Enquiry Email')}
                     aria-label="Copy general enquiry email"
                   >
                     <span>Copy Email</span>
                   </button>
                   <a
-                    href="mailto:info@nirmexmetal.com"
+                    href="mailto:sales.nirmexmetalind@gmail.com"
                     className="nirmex-card-btn nirmex-card-btn--primary"
                     aria-label="Email general enquiry team"
                   >
@@ -632,7 +628,7 @@ export const ContactPage = () => {
                   Send Us Your Enquiry
                 </h2>
                 <p className="nirmex-form-card__desc">
-                  Tell us what you are looking for, and choose how you would like to contact our team.
+                  Share your material requirements below and our sales team will respond promptly with technical details and pricing.
                 </p>
               </div>
 
@@ -750,8 +746,18 @@ export const ContactPage = () => {
                   {formErrors.message && <span className="nirmex-form-error">{formErrors.message}</span>}
                 </div>
 
+                {/* Status Feedback */}
+                {submitError && (
+                  <div className="nirmex-form-status nirmex-form-status--error" role="alert">
+                    {submitError}
+                  </div>
+                )}
+
                 {/* Submit Action */}
-                <button type="submit" className="nirmex-btn nirmex-btn--primary nirmex-form-submit-btn">
+                <button
+                  type="submit"
+                  className="nirmex-btn nirmex-btn--primary nirmex-form-submit-btn"
+                >
                   <span>Submit Enquiry</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12" />
@@ -970,78 +976,11 @@ export const ContactPage = () => {
           ===================================================================== */}
       <CTASection />
 
-      {/* =====================================================================
-          CHOICE PANEL MODAL (WHATSAPP vs GMAIL)
-          ===================================================================== */}
-      {choiceModalOpen && (
-        <div
-          className="nirmex-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="choice-modal-title"
-          onClick={() => setChoiceModalOpen(false)}
-        >
-          <div className="nirmex-choice-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="nirmex-choice-modal__header">
-              <h3 id="choice-modal-title" className="nirmex-choice-modal__title">
-                Choose How to Send Your Enquiry
-              </h3>
-              <p className="nirmex-choice-modal__desc">
-                Your enquiry details are ready. Please select your preferred platform to review and send directly to our team:
-              </p>
-            </div>
-
-            <div className="nirmex-choice-options">
-              {/* Option 1: WhatsApp */}
-              <button
-                type="button"
-                className="nirmex-choice-btn nirmex-choice-btn--wa"
-                onClick={handleSendWhatsApp}
-              >
-                <div className="nirmex-choice-icon nirmex-choice-icon--wa" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                  </svg>
-                </div>
-                <div className="nirmex-choice-info">
-                  <strong>Send via WhatsApp</strong>
-                  <span>Opens WhatsApp with prefilled enquiry to +91 96198 06901</span>
-                </div>
-                <span className="nirmex-choice-arrow" aria-hidden="true">›</span>
-              </button>
-
-              {/* Option 2: Gmail */}
-              <button
-                type="button"
-                className="nirmex-choice-btn nirmex-choice-btn--gmail"
-                onClick={handleSendGmail}
-              >
-                <div className="nirmex-choice-icon nirmex-choice-icon--gmail" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <rect width="20" height="16" x="2" y="4" rx="2" />
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                  </svg>
-                </div>
-                <div className="nirmex-choice-info">
-                  <strong>Send via Gmail / Email</strong>
-                  <span>Opens Gmail compose with prefilled enquiry to info@nirmexmetal.com</span>
-                </div>
-                <span className="nirmex-choice-arrow" aria-hidden="true">›</span>
-              </button>
-            </div>
-
-            <div className="nirmex-choice-modal__footer">
-              <button
-                type="button"
-                className="nirmex-choice-cancel-btn"
-                onClick={() => setChoiceModalOpen(false)}
-              >
-                Review or Edit Form
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <EnquiryChannelModal
+        isOpen={channelModalOpen}
+        onClose={() => setChannelModalOpen(false)}
+        enquiry={readyEnquiry}
+      />
     </div>
   );
 };

@@ -183,13 +183,7 @@ export const AboutPage = () => {
 
   const handleScrollToContact = (e) => {
     e.preventDefault();
-    const contactEl = document.querySelector('#contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      navigate('/contact');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    navigate('/contact#enquiry-form');
   };
 
   const handleScrollToSpecialities = (e) => {

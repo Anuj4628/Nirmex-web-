@@ -49,7 +49,7 @@ export const NAV_ITEMS = [
 
 export const CTA_CONFIG = {
   label: 'Get Quote',
-  href: '#quote',
+  href: '/contact#enquiry-form',
   ariaLabel: 'Request a quotation for Nirmex metal products',
 };
 
