@@ -1,6 +1,7 @@
 import React from 'react';
 import SEO from '@/components/common/SEO';
 import HeroSlider from '@/components/home/HeroSlider';
+import ManufacturingRange from '@/components/home/ManufacturingRange';
 import OurProducts from '@/components/home/OurProducts';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import ValueAddedServices from '@/components/home/ValueAddedServices';
@@ -32,6 +33,9 @@ export const HomePage = () => {
       />
       {/* 1. Premium Industrial Hero Slider — DO NOT TOUCH */}
       <HeroSlider />
+
+      {/* 1B. Auto-Sliding Manufacturing Range Showcase */}
+      <ManufacturingRange />
 
       {/* 2. Our Products Showcase Section */}
       <OurProducts />
