@@ -1,25 +1,25 @@
 /* ==========================================================================
    NIRMEX METAL INDUSTRIES — OUR PRODUCTS SECTION
    Home Page Section 2 (Directly below Hero Section)
-   Red Industrial Canvas | Clean White Rounded Cards | Red CTA Buttons
-   Matching Exact Reference Design Mock-up
+   Pure White Canvas | Rich Industrial Red Rounded Cards | White CTA Buttons
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Section Canvas (Solid Rich Industrial Red)
+   1. Section Canvas (Clean Light Blue Surface)
    -------------------------------------------------------------------------- */
 .our-products {
   position: relative;
   width: 100%;
-  background-color: #A30800; /* Rich solid industrial red */
-  color: #FFFFFF;
+  background-color: #EFF6FF; /* Clean Light Blue Section Canvas */
+  color: #111827;
   box-sizing: border-box;
   padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(4rem, 6.5vw, 6rem);
   overflow: hidden;
-  border-top: 3px solid rgba(0, 0, 0, 0.4);
+  border-top: 1px solid #DBEAFE;
+  border-bottom: 1px solid #DBEAFE;
 }
 
-/* Subtle industrial red corner accents */
+/* Subtle corner accents on white canvas */
 .our-products::before,
 .our-products::after {
   content: '';
@@ -28,18 +28,18 @@
   width: 120px;
   height: 120px;
   pointer-events: none;
-  opacity: 0.35;
+  opacity: 0.3;
 }
 
 .our-products::before {
   left: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+  background: linear-gradient(135deg, rgba(209, 10, 6, 0.08) 0%, transparent 60%);
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 .our-products::after {
   right: 0;
-  background: linear-gradient(225deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+  background: linear-gradient(225deg, rgba(209, 10, 6, 0.08) 0%, transparent 60%);
   clip-path: polygon(100% 0, 100% 100%, 0 0);
 }
 
@@ -73,7 +73,7 @@
 .our-products__eyebrow-line {
   width: 28px;
   height: 2px;
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: var(--color-brand-red, #D71920);
 }
 
 .our-products__eyebrow {
@@ -82,7 +82,7 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: var(--color-brand-red, #D71920);
 }
 
 .our-products__title {
@@ -92,7 +92,7 @@
   letter-spacing: 0.025em;
   line-height: 1.05;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: #111827;
   margin: 0 0 0.85rem 0;
 }
 
@@ -100,7 +100,7 @@
   font-family: var(--font-family-primary, sans-serif);
   font-size: clamp(14px, 1.05vw, 15.5px);
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.92);
+  color: #4B5563;
   margin: 0 auto;
   max-width: 700px;
 }
@@ -138,20 +138,21 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. Clean White Rounded Product Cards
+   4. Rich Industrial Red Rounded Product Cards
    -------------------------------------------------------------------------- */
 .our-product-card {
   position: relative;
-  background-color: #FFFFFF; /* Pure White Card against Red Canvas */
-  color: #111827;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background-color: #C50100; /* Rich Brand Red Card against White Canvas */
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 18px; /* Clean rounded corners matching reference */
-  box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.12),
-              0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 12px 28px -6px rgba(197, 1, 0, 0.28),
+              0 4px 10px -2px rgba(0, 0, 0, 0.08);
   box-sizing: border-box;
   outline: none;
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
               border-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
 }
@@ -159,9 +160,10 @@
 .our-product-card:hover,
 .our-product-card:focus-visible {
   transform: translateY(-4px);
-  box-shadow: 0 18px 36px -4px rgba(0, 0, 0, 0.22),
-              0 8px 12px -3px rgba(0, 0, 0, 0.08);
-  border-color: rgba(0, 0, 0, 0.12);
+  background-color: #B00100;
+  box-shadow: 0 20px 38px -6px rgba(176, 1, 0, 0.38),
+              0 8px 14px -3px rgba(0, 0, 0, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 /* --------------------------------------------------------------------------
@@ -211,8 +213,8 @@
    -------------------------------------------------------------------------- */
 .our-product-card__image-container {
   position: relative;
-  background-color: #EDF0F3; /* Soft grey pedestal well matching studio backdrop */
-  border: 1px solid #D5DAE0; /* Thin, subtle border */
+  background-color: #F8FAFC; /* Clean light studio backdrop contrasting with red card */
+  border: 1px solid rgba(255, 255, 255, 0.28); /* Subtle framing against red card */
   border-radius: 16px; /* Smooth 16px rounded corners */
   overflow: hidden; /* Clips image corners to match container radius */
   display: flex;
@@ -250,7 +252,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   7. Card Content & Typography (Dark Text on White Card)
+   7. Card Content & Typography (Crisp White Text on Red Card)
    -------------------------------------------------------------------------- */
 .our-product-card__body {
   display: flex;
@@ -265,8 +267,8 @@
 
 .our-product-card__badge {
   display: inline-block;
-  background-color: var(--color-brand-red, #E10600);
-  color: #FFFFFF;
+  background-color: #FFFFFF;
+  color: #C50100;
   font-family: var(--font-family-primary, sans-serif);
   font-size: 11px;
   font-weight: 800;
@@ -276,7 +278,7 @@
   border-radius: 20px;
 }
 
-/* Category Label + Red Accent Line */
+/* Category Label + Subtle White Accent Line */
 .our-product-card__category-wrap {
   display: inline-flex;
   align-items: center;
@@ -290,14 +292,14 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #1F2937;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .our-product-card__category-line {
   display: inline-block;
   width: 24px;
   height: 2px;
-  background-color: var(--color-brand-red, #E10600);
+  background-color: rgba(255, 255, 255, 0.7);
   border-radius: 1px;
 }
 
@@ -305,7 +307,7 @@
 .our-product-card__title {
   font-family: var(--font-family-primary, sans-serif);
   font-weight: 800;
-  color: #111827;
+  color: #FFFFFF;
   line-height: 1.2;
   margin: 0 0 0.2rem 0;
 }
@@ -327,7 +329,7 @@
   font-family: var(--font-family-primary, sans-serif);
   font-size: 12.5px;
   font-weight: 600;
-  color: #6B7280;
+  color: rgba(255, 255, 255, 0.85);
   margin: 0 0 0.45rem 0;
   line-height: 1.35;
 }
@@ -337,7 +339,7 @@
   font-family: var(--font-family-primary, sans-serif);
   font-size: 13px;
   line-height: 1.5;
-  color: #4B5563;
+  color: rgba(255, 255, 255, 0.92);
   margin: 0 0 0.85rem 0;
 }
 
@@ -362,7 +364,7 @@
   font-family: var(--font-family-primary, sans-serif);
   font-size: 12.5px;
   font-weight: 600;
-  color: #374151;
+  color: #FFFFFF;
 }
 
 .our-product-card__check-icon {
@@ -370,7 +372,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   8. Solid Red Pill CTA Buttons
+   8. Solid White Pill CTA Buttons (Red Text & Arrow)
    -------------------------------------------------------------------------- */
 .our-product-card__action {
   margin-top: auto;
@@ -382,16 +384,17 @@
   justify-content: center;
   gap: 6px;
   padding: 8px 18px;
-  background-color: var(--color-brand-red, #E10600); /* Solid Red Button */
-  color: #FFFFFF;
+  background-color: #FFFFFF; /* High-contrast White Button on Red Card */
+  color: #C50100;
   font-family: var(--font-family-primary, sans-serif);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-decoration: none;
   border-radius: 20px; /* Pill shape matching reference */
-  box-shadow: 0 2px 6px rgba(225, 6, 0, 0.28);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
   transition: background-color 200ms ease,
+              color 200ms ease,
               transform 200ms ease,
               box-shadow 200ms ease;
   user-select: none;
@@ -403,23 +406,25 @@
 }
 
 .our-product-card__btn-arrow {
-  color: #FFFFFF;
+  color: #C50100;
   transition: transform 200ms ease;
 }
 
 .our-product-card__btn:hover {
-  background-color: #B50800; /* Slightly darker red on hover */
+  background-color: #FEF2F2;
+  color: #A80300;
   transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(181, 8, 0, 0.35);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
 }
 
 .our-product-card__btn:hover .our-product-card__btn-arrow {
   transform: translateX(3px);
+  color: #A80300;
 }
 
 .our-product-card__btn:active {
   transform: scale(0.97);
-  box-shadow: 0 1px 4px rgba(181, 8, 0, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
 /* --------------------------------------------------------------------------

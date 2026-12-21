@@ -5,8 +5,7 @@ import './OurProducts.css';
 
 /**
  * OurProducts Component - Home Page Section 2
- * Red Industrial Canvas + White Rounded Cards + 1 + 2 + 3 Hierarchy
- * Matches exact reference design mock-up
+ * Pure White Canvas + Rich Red Rounded Cards + 1 + 2 + 3 Hierarchy
  */
 export const OurProducts = () => {
   const featuredProduct = OUR_PRODUCTS[0]; // 01 Forged Fittings (Featured)

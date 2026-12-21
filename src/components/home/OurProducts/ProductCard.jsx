@@ -2,9 +2,9 @@ import React from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 
 /**
- * ProductCard Component - White Industrial Catalogue Card
- * Matches exact reference design: White card, rounded corners (18px),
- * clean product image container, dark typography, and solid red CTA button.
+ * ProductCard Component - Rich Red Industrial Catalogue Card
+ * White-canvas inverted hierarchy: Red card (#C50100), rounded corners (18px),
+ * clean light product image container, white typography, and crisp white CTA button.
  * 
  * @param {Object} props
  * @param {Object} props.product - Product data object
@@ -92,10 +92,10 @@ export const ProductCard = ({ product, isFeatured = false, rowType = 'two-col' }
                       fill="none"
                       aria-hidden="true"
                     >
-                      <circle cx="8" cy="8" r="8" fill="var(--color-brand-red, #E10600)" />
+                      <circle cx="8" cy="8" r="8" fill="#FFFFFF" />
                       <path
                         d="M5 8.2L7 10.2L11.5 5.8"
-                        stroke="#FFFFFF"
+                        stroke="#C50100"
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
