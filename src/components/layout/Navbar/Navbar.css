@@ -653,13 +653,16 @@
   }
 
   .nirmex-header__brand {
-    max-width: none;
+    flex: 1 1 auto;
+    max-width: calc(100% - 56px);
     min-width: 0;
   }
 
   .nirmex-header__logo-img {
-    height: 58px;
-    max-width: 280px;
+    height: 48px;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
   }
 }
 
@@ -672,8 +675,8 @@
   }
 
   .nirmex-header__logo-img {
-    height: 50px;
-    max-width: 245px;
+    height: 40px;
+    max-width: 100%;
   }
 
   .nirmex-header__hamburger {
@@ -697,7 +700,7 @@
   }
 
   .nirmex-header__logo-img {
-    height: 44px;
-    max-width: 215px;
+    height: 36px;
+    max-width: 100%;
   }
 }
