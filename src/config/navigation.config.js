@@ -5,8 +5,7 @@
  * 2. About Us
  * 3. Product
  * 4. Material
- * 5. Certificate
- * 6. Contact Us
+ * 5. Contact Us
  */
 export const NAV_ITEMS = [
   {
@@ -31,12 +30,6 @@ export const NAV_ITEMS = [
     id: 'material',
     label: 'Material',
     href: '#material',
-    isHome: false,
-  },
-  {
-    id: 'certificate',
-    label: 'Certificate',
-    href: '#certificate',
     isHome: false,
   },
   {

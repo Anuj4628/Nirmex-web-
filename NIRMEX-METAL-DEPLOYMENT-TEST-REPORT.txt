@@ -1,0 +1,42 @@
+================================================================================
+NIRMEX METAL INDUSTRIES — cPANEL DEPLOYMENT TEST REPORT
+================================================================================
+Package Tested : NIRMEX-METAL-cPanel-Production-DIST.zip (107,410,992 bytes)
+Build Command  : npm run build (node scripts/generate-sitemap.js && vite build)
+Framework      : React 18.3.1 + Vite 5.4.21 + react-router-dom 7.18.5 (Static SPA)
+Node.js Needed : No (100% static client-side bundle + Apache .htaccess)
+
+--------------------------------------------------------------------------------
+1. LOCALLY VERIFIED RESULTS (PASSED)
+--------------------------------------------------------------------------------
+[PASS] Production Build:
+       - 726 modules transformed cleanly into dist/ in 4.20s.
+       - Sitemap generated: public/sitemap.xml (1,341 canonical URLs).
+[PASS] Hardcoded Localhost Audit:
+       - Searched src/, public/, and index.html for localhost / 127.0.0.1:
+         0 occurrences found.
+[PASS] ZIP Contents & Cleanliness:
+       - Extracted NIRMEX-METAL-cPanel-Production-DIST.zip into a fresh
+         temporary directory.
+       - Verified root files: index.html, .htaccess (1,635 bytes), assets/,
+         favicon.svg, nirmex-logo.png, robots.txt, sitemap.xml.
+       - Confirmed node_modules, .git, .env, and src/ are excluded.
+[PASS] Extracted Package Local Server Smoke Test:
+       - Served extracted files via local Node HTTP server with SPA fallback.
+       - Verified HTTP 200 on 9 routes/files:
+         /, /about, /contact, /stainless-steel,
+         /products/flanges-manufactured-in-mumbai,
+         /products/flanges-stainless-steel-316l-manufactured-in-mumbai,
+         /robots.txt, /sitemap.xml, /favicon.svg.
+       - Verified HTTP 200 on all JS/CSS assets referenced in index.html.
+
+--------------------------------------------------------------------------------
+2. TESTS REQUIRING ACTUAL HOSTINGER / cPANEL ACCOUNT (PENDING LIVE UPLOAD)
+--------------------------------------------------------------------------------
+The following behaviors cannot be executed locally without a live Apache/cPanel
+server and custom domain:
+[PENDING] Live Apache mod_rewrite execution of .htaccess on Hostinger/cPanel.
+[PENDING] Live HTTP -> HTTPS 301 redirect after AutoSSL / Let's Encrypt setup.
+[PENDING] Live custom domain DNS resolution and browser verification across
+          desktop and mobile devices.
+================================================================================

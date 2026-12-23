@@ -65,10 +65,10 @@ export const NavItem = ({
       >
         {/* Animated thin red top indicator on hover */}
         <span className="nirmex-nav__hover-bar" aria-hidden="true" />
-        
+
         {/* Soft blurred halo layer */}
         <span className="nirmex-nav__halo" aria-hidden="true" />
-        
+
         {/* Nav Item Label */}
         <span className="nirmex-nav__text">{item.label}</span>
 

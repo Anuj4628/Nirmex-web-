@@ -1,0 +1,60 @@
+================================================================================
+NIRMEX METAL INDUSTRIES — HOSTINGER / cPANEL PRODUCTION HOSTING GUIDE
+================================================================================
+Package File : NIRMEX-METAL-cPanel-Production-DIST.zip
+Architecture : Static React 18 + Vite 5 SPA (No Node.js Runtime Required)
+Server Type  : Apache (Hostinger / cPanel)
+
+--------------------------------------------------------------------------------
+1. UPLOAD & EXTRACT INTO public_html
+--------------------------------------------------------------------------------
+1. Log in to your Hostinger hPanel or cPanel account.
+2. Open "File Manager" and navigate to your domain's document root:
+   - Primary domain: public_html/
+   - Addon/subdomain: public_html/<your-domain-folder>/
+3. If there is an existing default index.php / default.html placeholder, delete
+   or back it up so it does not conflict with index.html.
+4. Click "Upload" and select:
+   NIRMEX-METAL-cPanel-Production-DIST.zip
+5. Once uploaded, right-click NIRMEX-METAL-cPanel-Production-DIST.zip and
+   choose "Extract" -> extract directly into public_html/ (NOT into a nested
+   subfolder).
+6. Confirm that the following files sit directly inside public_html/:
+   - index.html
+   - .htaccess  (Enable "Show Hidden Files (dotfiles)" in File Manager Settings
+                 if you do not see .htaccess)
+   - assets/
+   - favicon.svg
+   - nirmex-logo.png
+   - robots.txt
+   - sitemap.xml
+7. Delete NIRMEX-METAL-cPanel-Production-DIST.zip from public_html/ after
+   extraction.
+
+--------------------------------------------------------------------------------
+2. DOMAIN & SSL (HTTPS) CONFIGURATION
+--------------------------------------------------------------------------------
+1. In Hostinger / cPanel -> Domains, confirm your custom domain points to the
+   exact document root where you extracted the files (public_html/).
+2. In Hostinger / cPanel -> SSL / Security -> AutoSSL / Let's Encrypt:
+   - Install and activate SSL for both your root domain (example.com) and
+     www subdomain (www.example.com).
+3. The included .htaccess file automatically redirects HTTP -> HTTPS once SSL
+   is active, serves static assets directly, and routes all React Router paths
+   to index.html without 404 errors.
+
+--------------------------------------------------------------------------------
+3. POST-DEPLOYMENT VERIFICATION CHECKLIST
+--------------------------------------------------------------------------------
+Open your custom domain in a browser and verify:
+- https://yourdomain.com/ loads the Home Page, Hero, and Manufacturing Range.
+- https://yourdomain.com/about opens About Us.
+- https://yourdomain.com/contact opens Contact Us.
+- https://yourdomain.com/products/flanges-manufactured-in-mumbai loads cleanly.
+- https://yourdomain.com/products/flanges-stainless-steel-316l-manufactured-in-mumbai
+  loads cleanly.
+- Refreshing the browser (F5) or opening any product link in a new tab does
+  NOT return a 404 error.
+- https://yourdomain.com/robots.txt and https://yourdomain.com/sitemap.xml load.
+- Enquiry forms validate fields and open the Gmail / WhatsApp selector modal.
+================================================================================
