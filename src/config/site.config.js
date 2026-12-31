@@ -72,7 +72,7 @@ export const SITE_CONFIG = {
     { label: 'Our Clients', href: '/#clients' },
     { label: 'Industries We Serve', href: '/#industries' },
     { label: 'Countries We Export To', href: '/#export-network' },
-    { label: 'Contact Us', href: '/contact' },
+    { label: 'Contact Us', href: '/contact-us.html' },
   ],
 
   // Product Categories

@@ -183,7 +183,7 @@ export const AboutPage = () => {
 
   const handleScrollToContact = (e) => {
     e.preventDefault();
-    navigate('/contact#enquiry-form');
+    navigate('/contact-us.html#enquiry-form');
   };
 
   const handleScrollToSpecialities = (e) => {

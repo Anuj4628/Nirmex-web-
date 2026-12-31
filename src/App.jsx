@@ -43,8 +43,9 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/about-us" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/contact-us" element={<ContactPage />} />
+          <Route path="/contact-us.html" element={<ContactPage />} />
+          <Route path="/contact-us" element={<Navigate to="/contact-us.html" replace />} />
+          <Route path="/contact" element={<Navigate to="/contact-us.html" replace />} />
           
           {/* Master Industrial Catalogue Root Redirect */}
           <Route path="/products" element={<Navigate to="/products/flanges-manufactured-in-mumbai" replace />} />

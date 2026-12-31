@@ -9,17 +9,21 @@ Options -MultiViews
   RewriteEngine On
   RewriteBase /
 
-  # Force HTTPS (supports direct SSL and proxy/Cloudflare headers)
-  RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # 1. Force HTTPS + canonical WWW domain (301 permanent redirect, single hop)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^nirmexmetal\.com$ [NC]
+  RewriteRule ^ https://www.nirmexmetal.com%{REQUEST_URI} [L,R=301]
 
-  # Serve existing files and directories directly (assets, robots.txt, sitemap.xml)
+  # 2. Permanent 301 redirects for legacy Contact Us URLs
+  RewriteRule ^contact-us/?$ /contact-us.html [L,R=301]
+  RewriteRule ^contact/?$ /contact-us.html [L,R=301]
+
+  # 3. Serve existing files and directories directly (assets, robots.txt, sitemap.xml)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Fallback all React Router SPA paths to index.html
+  # 4. Fallback all React Router SPA paths (including /contact-us.html) to index.html
   RewriteRule ^ index.html [L]
 </IfModule>
 

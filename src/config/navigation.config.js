@@ -35,14 +35,14 @@ export const NAV_ITEMS = [
   {
     id: 'contact',
     label: 'Contact Us',
-    href: '/contact',
+    href: '/contact-us.html',
     isHome: false,
   },
 ];
 
 export const CTA_CONFIG = {
   label: 'Get Quote',
-  href: '/contact#enquiry-form',
+  href: '/contact-us.html#enquiry-form',
   ariaLabel: 'Request a quotation for Nirmex metal products',
 };
 

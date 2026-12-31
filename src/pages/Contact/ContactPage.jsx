@@ -223,7 +223,7 @@ export const ContactPage = () => {
       <SEO
         title="Contact Us - Industrial Quotes, Mill Test Reports & Technical Support | Nirmex Metal Industries"
         description="Contact Nirmex Metal Industries in Mumbai, India for instant quotations, MTC certificates, technical specifications, and worldwide export contracts."
-        canonical="/contact"
+        canonical="/contact-us.html"
         breadcrumbs={[
           { name: 'Home', url: '/' },
           { name: 'Contact Us', url: '/contact' },

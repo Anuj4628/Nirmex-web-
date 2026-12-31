@@ -3,6 +3,29 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nirmexmetal.com"
+        }
+      ],
+      "destination": "https://www.nirmexmetal.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact-us.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact-us.html",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

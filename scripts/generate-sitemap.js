@@ -340,7 +340,7 @@ const urls = [];
 // 1. Static Pages
 urls.push({ loc: `${SITE_DOMAIN}/`, priority: '1.0', changefreq: 'daily' });
 urls.push({ loc: `${SITE_DOMAIN}/about`, priority: '0.8', changefreq: 'monthly' });
-urls.push({ loc: `${SITE_DOMAIN}/contact`, priority: '0.9', changefreq: 'monthly' });
+urls.push({ loc: `${SITE_DOMAIN}/contact-us.html`, priority: '0.9', changefreq: 'monthly' });
 
 // 2. Material Landing Pages
 for (const mat of MATERIALS) {

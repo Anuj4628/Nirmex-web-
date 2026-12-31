@@ -223,14 +223,14 @@ export const Navbar = () => {
 
   const handleQuoteClick = (e) => {
     e.preventDefault();
-    if (location.pathname === '/contact') {
+    if (location.pathname === '/contact-us.html') {
       const formEl = document.querySelector('#enquiry-form');
       if (formEl) {
         formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
     }
-    navigate('/contact#enquiry-form');
+    navigate('/contact-us.html#enquiry-form');
   };
 
   return (

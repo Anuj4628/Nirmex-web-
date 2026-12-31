@@ -90,7 +90,7 @@ export const MobileMenu = ({
 
   const handleQuoteClick = (e) => {
     e.preventDefault();
-    if (window.location.pathname === '/contact') {
+    if (window.location.pathname === '/contact-us.html') {
       const formEl = document.querySelector('#enquiry-form');
       if (formEl) {
         formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -98,7 +98,7 @@ export const MobileMenu = ({
         return;
       }
     }
-    navigate('/contact#enquiry-form');
+    navigate('/contact-us.html#enquiry-form');
     onClose();
   };
 
